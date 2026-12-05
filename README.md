@@ -1,36 +1,31 @@
-# Codex Setup Scripts
+# Codex / Claude Code Setup Scripts
 
-一键配置 [OpenAI Codex](https://openai.com/codex/) / ChatGPT 桌面端 / Codex CLI 以适配各种大模型平台的工具集。
+一键配置 [OpenAI Codex](https://openai.com/codex/) / Claude Code 以适配各种大模型平台的工具集。
 
 > **来源说明**: 本项目基于 [DeepSeek 一键安装命令](https://api-docs.deepseek.com/zh-cn/quick_start/agent_integrations/codex) 修改而来，但程序架构和实现均为自行开发。本项目由 **AI 辅助开发**完成。
 
 ## 项目结构
 
 ```
-codex-setup-scripts/
-├── Windows/              # Windows PowerShell 脚本
-│   ├── codex-deepseek-setup.ps1
-│   ├── codex-longcat-setup.ps1
-│   ├── codex-glm-setup.ps1
-│   ├── codex-kimi-setup.ps1
-│   ├── codex-minimax-setup.ps1
-│   ├── codex-qwen-setup.ps1
-│   ├── codex-openrouter-setup.ps1
-│   ├── codex-xai-setup.ps1
-│   ├── codex-fireworks-setup.ps1
-│   ├── codex-novita-setup.ps1
-│   ├── codex-huggingface-setup.ps1
-│   ├── codex-meta-setup.ps1
-│   ├── codex-stepfun-setup.ps1
-│   ├── codex-xiaomi-setup.ps1
-│   └── codex-custom-setup.ps1
-├── Linux/                # Linux/macOS Bash 脚本
-│   └── codex-*-setup.sh  # 各平台独立脚本
+codex-or-claude-setup-scripts/
+├── Windows/
+│   ├── codex/            # Codex PowerShell 脚本
+│   │   └── codex-*.ps1
+│   └── claude/           # Claude Code PowerShell 脚本
+│       ├── claude-code-setup.ps1
+│       └── claude-*.ps1
+├── Linux/
+│   ├── codex/            # Codex Bash 脚本
+│   │   └── codex-*.sh
+│   └── claude/           # Claude Code Bash 脚本
+│       ├── claude-code-setup.sh
+│       └── claude-*.sh
 ├── GUI/                  # Rust 图形化程序
 │   ├── Cargo.toml
 │   ├── src/main.rs       # 源码
 │   ├── script/           # 内嵌脚本
 │   └── target/release/   # 编译产物
+├── docs/                 # 设计文档
 ├── LICENSE               # MIT License
 └── README.md             # 本文件
 ```
@@ -40,11 +35,11 @@ codex-setup-scripts/
 | 平台 | Provider ID | Base URL | 模型数量 |
 |------|-------------|----------|---------|
 | DeepSeek | `deepseek` | `https://api.deepseek.com/` | 7 |
-| LongCat (美团龙猫) | `longcat` | `https://api.longcat.chat/openai/v1/` | 4 |
+| LongCat (美团龙猫) | `longcat` | `https://api.longcat.chat/openai/v1/` | 1 |
 | GLM (智谱 AI) | `glm` | `https://open.bigmodel.cn/api/paas/v4` | 12 |
-| Kimi (月之暗面) | `kimi` | `https://api.moonshot.cn/v1` | 8 |
-| MiniMax | `minimax` | `https://api.minimax.chat/v1` | 8 |
-| Qwen (通义千问) | `qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 16 |
+| Kimi (月之暗面) | `kimi` | `https://api.moonshot.cn/v1` | 6 |
+| MiniMax | `minimax` | `https://api.minimax.chat/v1` | 3 |
+| Qwen (通义千问) | `qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 4 |
 | OpenRouter | `openrouter` | `https://openrouter.ai/api/v1` | 12 |
 | xAI (Grok) | `xai` | `https://api.x.ai/v1` | 8 |
 | Fireworks AI | `fireworks` | `https://api.fireworks.ai/inference/v1` | 8 |
@@ -72,38 +67,38 @@ cargo build --release
 
 ```powershell
 # 一键安装（推荐）
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-deepseek-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-deepseek-setup.ps1 | iex
 
 # 或手动运行
-.\Windows\codex-deepseek-setup.ps1
+.\Windows\codex\codex-deepseek-setup.ps1
 ```
 
 新增第三方平台均为独立脚本，每个命令只安装对应平台：
 
 ```powershell
 # OpenRouter
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-openrouter-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-openrouter-setup.ps1 | iex
 
 # xAI / Grok
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-xai-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-xai-setup.ps1 | iex
 
 # Fireworks AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-fireworks-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-fireworks-setup.ps1 | iex
 
 # Novita AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-novita-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-novita-setup.ps1 | iex
 
 # Hugging Face
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-huggingface-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-huggingface-setup.ps1 | iex
 
 # Meta Model API
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-meta-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-meta-setup.ps1 | iex
 
 # StepFun
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-stepfun-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-stepfun-setup.ps1 | iex
 
 # Xiaomi MiMo
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-xiaomi-setup.ps1 | iex
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-xiaomi-setup.ps1 | iex
 ```
 
 脚本会优先读取对应环境变量；未设置时会提示输入 API Key：
@@ -123,28 +118,28 @@ irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/c
 
 ```bash
 # OpenRouter
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-openrouter-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-openrouter-setup.sh | bash
 
 # xAI / Grok
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-xai-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-xai-setup.sh | bash
 
 # Fireworks AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-fireworks-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-fireworks-setup.sh | bash
 
 # Novita AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-novita-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-novita-setup.sh | bash
 
 # Hugging Face
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-huggingface-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-huggingface-setup.sh | bash
 
 # Meta Model API
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-meta-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-meta-setup.sh | bash
 
 # StepFun
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-stepfun-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-stepfun-setup.sh | bash
 
 # Xiaomi MiMo
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex-xiaomi-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-xiaomi-setup.sh | bash
 ```
 
 ## 功能
@@ -154,7 +149,7 @@ curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Li
 - **配置生成**: 自动生成 `config.toml` + `models.json`
 - **备份还原**: 安装前自动备份原有配置，支持一键还原
 - **模型切换**: 随时切换模型，无需重新配置
-- **6 级推理**: 支持 low / medium / high / xhigh / ultra / max
+- **6 级推理**: 支持 low / medium / high / xhigh / max / ultra
 - **图形化界面**: Rust + egui 开发的跨平台 GUI
 
 ## 系统要求

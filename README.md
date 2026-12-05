@@ -26,7 +26,7 @@ codex-or-claude-setup-scripts/
 │   ├── script/           # 内嵌脚本
 │   └── target/release/   # 编译产物
 ├── docs/                 # 设计文档
-├── LICENSE               # MIT License
+├── LICENSE               # Apache-2.0
 └── README.md             # 本文件
 ```
 
@@ -190,7 +190,7 @@ A: 每个平台脚本都包含该平台的全部可用模型，也可通过选�
 
 ## 许可证
 
-[MIT License](LICENSE) © 2026 msh (https://github.com/techmsh)
+[Apache-2.0](LICENSE) © 2026 Libra-Msh-October (https://github.com/Libra-Msh-October)
 
 ## 贡献
 

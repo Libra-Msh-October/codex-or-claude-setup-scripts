@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 20:41:08 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">新增蚂蚁数科 MaaS（DTMaaS）平台，仅提供 Codex 侧安装脚本（该平台只开放 OpenAI 兼容接口，无 Anthropic 兼容端点）。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/codex/codex-antmaas-setup.ps1</code>、<code>Linux/codex/codex-antmaas-setup.sh</code><br>
+        使用官方 OpenAI 兼容端点 <code>https://maas-api.antdigital.com/v1/</code>，密钥变量 <code>ANT_MAAS_API_KEY</code>，<code>wire_api = "chat"</code>；模型目录包含 <code>deepseek-v4-pro-0813</code>、<code>deepseek-v4-flash-0731</code>、<code>qwen-max/plus/turbo</code>、<code>glm-5.3</code>、<code>kimi-k3</code>、<code>minimax-m2</code>、<code>claude-sonnet-4.5</code>、<code>gpt-4o</code>、<code>gemini-2.5-pro</code>，并支持运行时自动发现新模型。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        平台表格、Codex 命令与环境变量表加入 Ant MaaS 蚂蚁数科，并注明仅支持 OpenAI 兼容接口、无 Claude 脚本。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        隔离 <code>CODEX_HOME</code> 实跑 Windows 安装器：<code>model=deepseek-v4-pro-0813</code>、<code>base_url=https://maas-api.antdigital.com/v1/</code>、<code>wire_api=chat</code>，<code>models.json</code> 含 11 个模型；PowerShell 解析与 <code>bash -n</code> 通过。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

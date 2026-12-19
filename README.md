@@ -49,6 +49,7 @@ codex-or-claude-setup-scripts/
 | StepFun | `stepfun` | `https://api.stepfun.ai/v1` | 2 |
 | Xiaomi MiMo | `xiaomi` | `https://api.xiaomimimo.com/v1` | 3 |
 | Ant Ling 百灵 | `antling` | `https://api.ant-ling.com/v1/` | 5 |
+| Ant MaaS 蚂蚁数科 | `antmaas` | `https://maas-api.antdigital.com/v1/` | 11 |
 | 自定义 | 用户定义 | 用户定义 | ∞ |
 
 ## 使用方式
@@ -222,6 +223,9 @@ irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-sc
 
 # Ant Ling 百灵
 irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-antling-setup.ps1 | iex
+
+# Ant MaaS 蚂蚁数科（仅 OpenAI 兼容，无 Claude 脚本）
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-antmaas-setup.ps1 | iex
 ```
 
 脚本会优先读取对应环境变量；未设置时会提示输入 API Key：
@@ -237,6 +241,7 @@ irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-sc
 | StepFun | `STEPFUN_API_KEY` |
 | Xiaomi MiMo | `XIAOMI_API_KEY` |
 | Ant Ling 百灵 | `ANT_LING_API_KEY` |
+| Ant MaaS 蚂蚁数科 | `ANT_MAAS_API_KEY` |
 
 ### Linux/macOS (Bash)
 
@@ -267,6 +272,9 @@ curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-s
 
 # Ant Ling 百灵
 curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-antling-setup.sh | bash
+
+# Ant MaaS 蚂蚁数科（仅 OpenAI 兼容，无 Claude 脚本）
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-antmaas-setup.sh | bash
 ```
 
 ## 功能

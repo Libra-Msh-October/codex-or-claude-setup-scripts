@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 18:48:17 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">补齐 Codex LongCat 的“全部模型都加入”入口：此前该脚本在批量接入时被跳过，导致它没有 <code>0</code> 选项；现 Windows / Linux 两个脚本均已与其余平台一致。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/codex/codex-longcat-setup.ps1</code><br>
+        模型菜单加入 <code>0. 全部模型都加入（默认使用列表第一个）</code>，输入 <code>0</code> 或空回车按第一个模型处理。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>Linux/codex/codex-longcat-setup.sh</code><br>
+        同上，菜单位于模型列表与 99/9 之间，归一化放在读取输入后、校验前。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        隔离 <code>CODEX_HOME</code> 实跑 Windows LongCat：菜单出现 <code>0</code>，选 0 后 <code>config.toml</code> 的 model 为 <code>LongCat-2.5</code>，<code>models.json</code> 仍含 2 个模型；PowerShell 解析与 <code>bash -n</code> 均通过。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

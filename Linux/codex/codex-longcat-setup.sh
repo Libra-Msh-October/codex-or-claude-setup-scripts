@@ -1507,6 +1507,7 @@ show_model_menu() {
         slug_array+=("$slug")
         idx=$((idx + 1))
     done
+    echo '  0.  全部模型都加入（默认使用列表第一个）'
     echo "  99. 自定义模型（手动输入 slug）"
     echo "  9.  恢复默认的 Codex 配置"
     echo ''
@@ -1515,6 +1516,7 @@ show_model_menu() {
     local attempt=0
     while true; do
         read -rp "输入 1-$((idx - 1)) / 99 / 9（9 为还原）: " choice
+        if [[ "$choice" == "0" || -z "$choice" ]]; then choice=1; fi
         # Validate
         if [[ "$choice" == "9" || "$choice" == "99" ]]; then
             break

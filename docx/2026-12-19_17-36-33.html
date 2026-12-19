@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 17:36:33 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">让 CLI 与桌面端都能列出并切换同一平台的全部模型，不再每次只配一个；每次运行自动探测平台新模型并写入可选列表。Claude 全平台生效，Codex 先在 LongCat 落地同一机制。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/claude/claude-code-setup.ps1</code> / <code>Linux/claude/claude-code-setup.sh</code><br>
+        新增 <code>modelPicker</code>（<code>replaceBuiltInOptions=true</code>）与 <code>availableModels</code>，把平台全部模型写进 Claude Code 的 <code>/model</code> 选择器；默认模型仍是用户所选。<br>
+        新增自动发现：运行时访问 anthropic 风格 <code>{base}/v1/models</code> 与 OpenAI 风格 <code>{openai-base}/models</code>，解析 <code>data[].id</code>，把目录外的新模型合并进菜单、<code>modelPicker</code>、<code>availableModels</code> 和桌面端 <code>inferenceModels</code>。提供 <code>-NoDiscover</code> / <code>--no-discover</code> 关闭。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/codex/codex-longcat-setup.ps1</code> / <code>Linux/codex/codex-longcat-setup.sh</code><br>
+        安装/切换时调用 <code>https://api.longcat.chat/openai/v1/models</code> 探测新模型，自动补入 <code>models.json</code>（含菜单目录），无需手动改脚本；失败时静默跳过，不影响安装。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        补充多模型选择、自动发现开关，以及 Codex 侧 LongCat 发现机制的说明。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        Claude：实跑 LongCat 确认 <code>/anthropic/v1/models</code> 可达并返回两个模型；<code>~/.claude/settings.json</code> 生成 <code>modelPicker.options</code>=LongCat-2.6-Flash-Preview、LongCat-2.5，<code>availableModels</code> 同步。Codex：隔离 <code>CODEX_HOME</code> 实跑 LongCat，<code>models.json</code> 含两个模型。PowerShell 解析、Bash <code>bash -n</code> 全部通过。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

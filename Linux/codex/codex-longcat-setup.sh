@@ -795,6 +795,47 @@ EOENTRY
     echo "{\"models\":[$entries]}"
 }
 
+discover_longcat_models() {
+    [[ $HAS_JQ -eq 1 || $HAS_PYTHON -eq 1 ]] || return 0
+    local key='' body ids m
+    if [[ -n "${LONGCAT_API_KEY:-}" ]]; then key="$LONGCAT_API_KEY"; fi
+    if [[ -z "$key" && -f "$CONFIG_PATH" ]]; then
+        key="$(sed -n -E 's/^[[:space:]]*experimental_bearer_token[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$CONFIG_PATH" | head -n1)"
+    fi
+    [[ -n "$key" ]] || return 0
+    body="$(curl -fsS --max-time 8 -H "Authorization: Bearer $key" 'https://api.longcat.chat/openai/v1/models' 2>/dev/null || true)"
+    if [[ -z "$body" ]]; then
+        write_dim '检查 LongCat 新模型失败，跳过。'
+        return 0
+    fi
+    if [[ $HAS_JQ -eq 1 ]]; then
+        ids="$(printf '%s' "$body" | jq -r '(.data // [])[] | .id // empty' 2>/dev/null || true)"
+    else
+        ids="$("$PYTHON_BIN" - "$body" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    d = json.loads(sys.argv[1])
+    print('\n'.join(str(x.get('id')) for x in (d.get('data') or []) if x.get('id')))
+except Exception:
+    pass
+PY
+)"
+    fi
+    for m in $ids; do
+        case " $MODELS_LIST " in
+            *" $m "*) ;;
+            *)
+                MODELS_LIST="$MODELS_LIST $m"
+                MODEL_DISPLAY[$m]="$m"
+                MODEL_DESCRIPTION[$m]='Discovered model'
+                MODEL_SUPPORTS_IMAGE="$MODEL_SUPPORTS_IMAGE $m"
+                MODEL_SUPPORTS_SEARCH="$MODEL_SUPPORTS_SEARCH $m"
+                echo -e "${C_GREEN}[OK]${C_RESET} 发现新模型并已加入可选列表：$m"
+                ;;
+        esac
+    done
+}
+
 generate_models_json() {
     if [[ $HAS_JQ -eq 1 ]]; then
         generate_models_json_jq
@@ -1219,6 +1260,8 @@ do_install() {
 
     process_toml_install "$CONFIG_PATH" "$tmp_config"
 
+    discover_longcat_models
+
     # Generate models.json
     generate_models_json > "$tmp_models"
 
@@ -1433,6 +1476,8 @@ do_switch_model() {
     fi
 
     printf '%s\n' "${out[@]}" > "$tmp_config"
+
+    discover_longcat_models
 
     # Generate models.json
     generate_models_json > "$tmp_models"

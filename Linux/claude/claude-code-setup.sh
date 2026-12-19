@@ -98,6 +98,24 @@ provider_base_url() {
     esac
 }
 
+provider_openai_url() {
+    case "$1" in
+        deepseek) echo 'https://api.deepseek.com/v1' ;;
+        longcat) echo 'https://api.longcat.chat/openai/v1' ;;
+        glm) echo 'https://open.bigmodel.cn/api/paas/v4' ;;
+        kimi) echo 'https://api.moonshot.cn/v1' ;;
+        minimax) echo 'https://api.minimax.chat/v1' ;;
+        qwen) echo 'https://dashscope.aliyuncs.com/compatible-mode/v1' ;;
+        openrouter) echo 'https://openrouter.ai/api/v1' ;;
+        fireworks) echo 'https://api.fireworks.ai/inference/v1' ;;
+        novita) echo 'https://api.novita.ai/openai/v1' ;;
+        huggingface) echo 'https://router.huggingface.co/v1' ;;
+        stepfun) echo 'https://api.stepfun.com/v1' ;;
+        xiaomi) echo 'https://api.xiaomimimo.com/v1' ;;
+        *) echo '' ;;
+    esac
+}
+
 provider_key_env() {
     case "$1" in
         deepseek) echo 'DEEPSEEK_API_KEY' ;;
@@ -151,6 +169,9 @@ PROVIDER=""
 MODEL_SLUG=""
 API_KEY=""
 BASE_URL=""
+MERGED_MODELS=""
+DISCOVERED_NEW=""
+NO_DISCOVER=0
 
 if [[ -n "${CLAUDE_CONFIG_DIR:-}" ]]; then
     CLAUDE_HOME_DIR="$CLAUDE_CONFIG_DIR"
@@ -227,6 +248,77 @@ get_api_key() {
     done
 }
 
+# ---------------------------------------------------------------- model discovery
+
+probe_urls() {
+    local base openai
+    base="$(provider_base_url "$PROVIDER")"
+    openai="$(provider_openai_url "$PROVIDER")"
+    [[ -n "$base" ]] && echo "${base%/}/v1/models"
+    [[ -n "$openai" ]] && echo "${openai%/}/models"
+}
+
+discover_models() {
+    local u body ids
+    while IFS= read -r u; do
+        [[ -z "$u" ]] && continue
+        body="$(curl -fsS --max-time 8 -H "Authorization: Bearer $API_KEY" -H "x-api-key: $API_KEY" -H 'anthropic-version: 2023-06-01' "$u" 2>/dev/null || true)"
+        if [[ -z "$body" ]]; then
+            write_dim "检查新模型失败（$u），跳过。"
+            continue
+        fi
+        if [[ $HAS_JQ -eq 1 ]]; then
+            ids="$(printf '%s' "$body" | jq -r '(.data // [])[] | .id // empty' 2>/dev/null || true)"
+        else
+            ids="$("$PYTHON_BIN" - "$body" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    d = json.loads(sys.argv[1])
+    print('\n'.join(str(x.get('id')) for x in (d.get('data') or []) if x.get('id')))
+except Exception:
+    pass
+PY
+)"
+        fi
+        if [[ -n "${ids// /}" ]]; then
+            printf '%s\n' "$ids"
+            return 0
+        fi
+    done < <(probe_urls)
+    return 0
+}
+
+update_merged_models() {
+    local all="" m discovered
+    for m in $(provider_models "$PROVIDER"); do
+        case " $all " in *" $m "*) ;; *) all="$all $m" ;; esac
+    done
+    DISCOVERED_NEW=""
+    discovered="$(discover_models)"
+    for m in $discovered; do
+        case " $all " in *" $m "*) ;; *) all="$all $m"; DISCOVERED_NEW="$DISCOVERED_NEW $m" ;; esac
+    done
+    MERGED_MODELS="${all# }"
+    if [[ -n "${DISCOVERED_NEW// /}" ]]; then
+        write_ok "发现新模型：${DISCOVERED_NEW# }"
+    else
+        write_dim '未发现目录之外的新模型。'
+    fi
+}
+
+get_ordered_models() {
+    local list="" m
+    if [[ -n "$MODEL_SLUG" ]] && [[ " $MERGED_MODELS " == *" $MODEL_SLUG "* ]]; then
+        list="$MODEL_SLUG"
+    fi
+    for m in $MERGED_MODELS; do
+        [[ "$m" == "$MODEL_SLUG" ]] && continue
+        list="$list $m"
+    done
+    if [[ -z "${list// /}" && -n "$MODEL_SLUG" ]]; then list="$MODEL_SLUG"; fi
+    echo "${list# }"
+}
+
 # ---------------------------------------------------------------- settings merge
 
 merge_settings() {
@@ -246,21 +338,24 @@ merge_settings() {
 
     if [[ $HAS_JQ -eq 1 ]]; then
         jq --arg b "$BASE_URL" --arg t "$API_KEY" --arg m "$MODEL_SLUG" \
-           --argjson dual "$dual" --argjson clear "$clear" --argjson tool "$tool" '
+           --argjson dual "$dual" --argjson clear "$clear" --argjson tool "$tool" \
+           --argjson names "$NAMES_JSON" --argjson options "$OPTIONS_JSON" '
             (.env // {}) as $e
             | . + {
                 env: ($e + {ANTHROPIC_BASE_URL:$b, ANTHROPIC_AUTH_TOKEN:$t, ANTHROPIC_MODEL:$m}
                      + (if $dual then {ANTHROPIC_API_KEY:$t} else {} end)
                      + (if $clear then {ANTHROPIC_API_KEY:""} else {} end)
                      + (if $tool then {ENABLE_TOOL_SEARCH:"true"} else {} end)),
-                model: $m
+                model: $m,
+                availableModels: $names,
+                modelPicker: {options: $options, replaceBuiltInOptions: true}
             }' "$tmp" > "${tmp}.out" || { rm -f "$tmp" "${tmp}.out"; die '合并 settings.json 失败。'; }
         mv -f "${tmp}.out" "$tmp"
         jq empty "$tmp" || { rm -f "$tmp"; die '生成的 settings.json 未通过校验，已中止（原文件未被修改）。'; }
     else
-        "$PYTHON_BIN" - "$tmp" "$BASE_URL" "$API_KEY" "$MODEL_SLUG" "$dual" "$clear" "$tool" <<'PY' || { rm -f "$tmp"; die '合并 settings.json 失败。'; }
+        "$PYTHON_BIN" - "$tmp" "$BASE_URL" "$API_KEY" "$MODEL_SLUG" "$dual" "$clear" "$tool" "$NAMES_JSON" "$OPTIONS_JSON" <<'PY' || { rm -f "$tmp"; die '合并 settings.json 失败。'; }
 import json, os, sys
-path, base, token, model, dual, clear, tool = sys.argv[1:8]
+path, base, token, model, dual, clear, tool, names_json, options_json = sys.argv[1:10]
 try:
     with open(path, encoding='utf-8') as f:
         data = json.load(f)
@@ -282,6 +377,8 @@ if tool == 'true':
     env['ENABLE_TOOL_SEARCH'] = 'true'
 data['env'] = env
 data['model'] = model
+data['availableModels'] = json.loads(names_json)
+data['modelPicker'] = {'options': json.loads(options_json), 'replaceBuiltInOptions': True}
 with open(path, 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
     f.write('\n')
@@ -344,7 +441,22 @@ save_claude_config() {
         orig_for_manifest=1
     fi
 
-    merge_settings
+    local ordered m first=1
+    local names_json='[' options_json='['
+    ordered="$(get_ordered_models)"
+    for m in $ordered; do
+        case "$m" in
+            *'"'*|*'\'*) die "模型名不能包含双引号或反斜杠：$m" ;;
+        esac
+        if [[ $first -eq 0 ]]; then names_json+=","; options_json+=","; fi
+        names_json+="\"$m\""
+        options_json+="{\"name\":\"$m\",\"label\":\"$m\"}"
+        first=0
+    done
+    names_json+=']'
+    options_json+=']'
+
+    NAMES_JSON="$names_json" OPTIONS_JSON="$options_json" merge_settings
 
     {
         echo "script_version=$SCRIPT_VERSION"
@@ -454,13 +566,6 @@ select_provider() {
 
 select_model() {
     if [[ "$PROVIDER" == "custom" ]]; then
-        echo ''
-        read -rp '请输入 Base URL（例如 https://api.example.com/anthropic）: ' BASE_URL
-        BASE_URL="${BASE_URL// /}"
-        [[ -n "$BASE_URL" ]] || die 'Base URL 不能为空，已退出（未修改任何文件）。'
-        read -rp '请输入模型 slug: ' MODEL_SLUG
-        MODEL_SLUG="${MODEL_SLUG// /}"
-        [[ -n "$MODEL_SLUG" ]] || die '模型 slug 不能为空，已退出（未修改任何文件）。'
         return 0
     fi
 
@@ -468,7 +573,9 @@ select_model() {
     echo '请选择模型：'
     local -a opts=()
     local n=1 slug
-    for slug in $(provider_models "$PROVIDER"); do
+    local merged="$MERGED_MODELS"
+    [[ -z "${merged// /}" ]] && merged="$(provider_models "$PROVIDER")"
+    for slug in $merged; do
         printf "  %2d. %s\n" "$n" "$slug"
         opts+=("$slug")
         n=$((n + 1))
@@ -512,6 +619,11 @@ claude_setup_main() {
     local requested="${1:-}"
     check_dependencies
 
+    if [[ "$requested" == "--no-discover" ]]; then
+        NO_DISCOVER=1
+        requested=""
+    fi
+
     if [[ -z "$requested" ]]; then
         select_provider
     else
@@ -526,10 +638,29 @@ claude_setup_main() {
     fi
 
     set_provider_paths
-    BASE_URL="$(provider_base_url "$PROVIDER")"
+    if [[ "$PROVIDER" == "custom" ]]; then
+        echo ''
+        read -rp '请输入 Base URL（例如 https://api.example.com/anthropic）: ' BASE_URL
+        BASE_URL="${BASE_URL// /}"
+        [[ -n "$BASE_URL" ]] || die 'Base URL 不能为空，已退出（未修改任何文件）。'
+        read -rp '请输入模型 slug: ' MODEL_SLUG
+        MODEL_SLUG="${MODEL_SLUG// /}"
+        [[ -n "$MODEL_SLUG" ]] || die '模型 slug 不能为空，已退出（未修改任何文件）。'
+    else
+        BASE_URL="$(provider_base_url "$PROVIDER")"
+    fi
 
     write_head "Claude Code $(provider_display "$PROVIDER") Setup  v${SCRIPT_VERSION}"
     write_dim "Claude 目录: $CLAUDE_HOME_DIR"
+
+    get_api_key
+
+    if [[ $NO_DISCOVER -eq 1 ]]; then
+        MERGED_MODELS="$(provider_models "$PROVIDER")"
+    else
+        write_dim '正在检查平台是否有新模型…'
+        update_merged_models
+    fi
 
     if select_model; then
         if [[ -d "$BACKUP_DIR" ]]; then

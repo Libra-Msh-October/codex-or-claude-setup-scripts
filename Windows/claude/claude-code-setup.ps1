@@ -35,7 +35,8 @@ Managed settings keys (everything else is preserved):
 #>
 
 param(
-    [string]$ProviderId = ''
+    [string]$ProviderId = '',
+    [switch]$NoDiscover
 )
 
 if ($PSVersionTable.PSVersion.Major -ge 7) {
@@ -54,19 +55,19 @@ $ABORT_SENTINEL = '__CLAUDE_SETUP_ABORT__'
 #   clear-api-key - force ANTHROPIC_API_KEY to an empty string
 #   tool-search   - set ENABLE_TOOL_SEARCH=true
 $ProviderCatalog = [ordered]@{
-    'deepseek'    = @{ Display = 'DeepSeek';      BaseUrl = 'https://api.deepseek.com/anthropic';       KeyEnv = 'DEEPSEEK_API_KEY';  KeyEnvAlt = '';             Models = @('deepseek-chat','deepseek-reasoner','deepseek-coder','deepseek-v3','deepseek-r1','deepseek-flash','deepseek-v4-pro'); Flags = @() }
-    'longcat'     = @{ Display = 'LongCat';       BaseUrl = 'https://api.longcat.chat/anthropic';      KeyEnv = 'LONGCAT_API_KEY';   KeyEnvAlt = '';             Models = @('LongCat-2.5','LongCat-2.6-Flash-Preview'); Flags = @() }
-    'glm'         = @{ Display = 'GLM';           BaseUrl = 'https://open.bigmodel.cn/api/anthropic';   KeyEnv = 'GLM_API_KEY';       KeyEnvAlt = 'ZHIPU_API_KEY'; Models = @('glm-5.3','glm-5.3-flash','glm-5.3-turbo','glm-5.2','glm-5.1','glm-4.6','glm-4.6v','glm-4.5','glm-4.5v','glm-4.5-air','glm-4.5-flash','glm-4v-plus'); Flags = @() }
-    'kimi'        = @{ Display = 'Kimi';          BaseUrl = 'https://api.moonshot.cn/anthropic';       KeyEnv = 'MOONSHOT_API_KEY';  KeyEnvAlt = '';             Models = @('kimi-k3.1-pro','kimi-k3.1-pro-highspeed','kimi-k2.7-code','kimi-k2.7-code-highspeed','kimi-k2.6','kimi-k3'); Flags = @() }
-    'minimax'     = @{ Display = 'MiniMax';       BaseUrl = 'https://api.minimax.cn/anthropic';        KeyEnv = 'MINIMAX_API_KEY';   KeyEnvAlt = '';             Models = @('MiniMax-M3.1-Flash','MiniMax-M3','MiniMax-M2.7'); Flags = @() }
-    'qwen'        = @{ Display = 'Qwen';          BaseUrl = 'https://dashscope.aliyuncs.com/apps/anthropic'; KeyEnv = 'DASHSCOPE_API_KEY'; KeyEnvAlt = '';          Models = @('qwen3.8-max','qwen3.7-plus','qwen3.8-flash','qwen3.8-omni-flash'); Flags = @() }
-    'openrouter'  = @{ Display = 'OpenRouter';    BaseUrl = 'https://openrouter.ai/api';              KeyEnv = 'OPENROUTER_API_KEY'; KeyEnvAlt = '';            Models = @('anthropic/claude-sonnet-5.5','anthropic/claude-opus-5','openai/gpt-6.1-sol','google/gemini-3.1-pro-preview','x-ai/grok-4.7','deepseek/deepseek-v4-pro','qwen/qwen3.8-max-0902','moonshotai/kimi-k3','minimax/minimax-m3','z-ai/glm-5.3','nvidia/nemotron-3-super-120b-a12b','meta/muse-spark-1.2'); Flags = @('clear-api-key') }
-    'fireworks'   = @{ Display = 'Fireworks AI';  BaseUrl = 'https://api.fireworks.ai/inference';      KeyEnv = 'FIREWORKS_API_KEY'; KeyEnvAlt = '';             Models = @('accounts/fireworks/routers/glm-5p3-spot','accounts/fireworks/routers/kimi-latest','accounts/fireworks/routers/glm-fast-latest','accounts/fireworks/routers/glm-latest','accounts/fireworks/routers/kimi-fast-latest','accounts/fireworks/routers/minimax-latest','accounts/fireworks/routers/deepseek-flash-latest','accounts/fireworks/routers/deepseek-v4p1-flash-spot'); Flags = @('tool-search') }
-    'novita'      = @{ Display = 'Novita AI';     BaseUrl = 'https://api.novita.ai/anthropic';         KeyEnv = 'NOVITA_API_KEY';    KeyEnvAlt = '';             Models = @('qwen/qwen3.8-max','qwen/qwen3.8-27b','qwen/qwen3.8-flash','qwen/qwen3.8-2.4t-a95b','tencent/hy4-preview','zai-org/glm-5.3','zai-org/glm-5.3-flash','apodex/apodex-1.1-mini'); Flags = @() }
-    'huggingface' = @{ Display = 'Hugging Face';  BaseUrl = 'https://router.huggingface.co';           KeyEnv = 'HF_TOKEN';          KeyEnvAlt = '';             Models = @('openai/gpt-oss-20b','openai/gpt-oss-120b','tencent/Hy4-preview','tencent/Hy3','meta-llama/Llama-3.3-70B-Instruct','meta-llama/Llama-3.1-8B-Instruct','google/gemma-3-27b-it'); Flags = @('dual-key') }
-    'stepfun'     = @{ Display = 'StepFun';       BaseUrl = 'https://api.stepfun.com/step_plan';       KeyEnv = 'STEPFUN_API_KEY';   KeyEnvAlt = '';             Models = @('step-3.7-flash','step-5-preview'); Flags = @() }
-    'xiaomi'      = @{ Display = 'Xiaomi MiMo';   BaseUrl = 'https://api.xiaomimimo.com/anthropic';    KeyEnv = 'XIAOMI_API_KEY';    KeyEnvAlt = '';             Models = @('mimo-v2.6-flash','mimo-v2.6-pro','mimo-v2.6-pro-ultraspeed'); Flags = @() }
-    'custom'      = @{ Display = '自定义';        BaseUrl = '';                                    KeyEnv = '';                  KeyEnvAlt = '';             Models = @(); Flags = @() }
+    'deepseek'    = @{ Display = 'DeepSeek';      BaseUrl = 'https://api.deepseek.com/anthropic';       OpenAIUrl = 'https://api.deepseek.com/v1';               KeyEnv = 'DEEPSEEK_API_KEY';  KeyEnvAlt = '';             Models = @('deepseek-chat','deepseek-reasoner','deepseek-coder','deepseek-v3','deepseek-r1','deepseek-flash','deepseek-v4-pro'); Flags = @() }
+    'longcat'     = @{ Display = 'LongCat';       BaseUrl = 'https://api.longcat.chat/anthropic';      OpenAIUrl = 'https://api.longcat.chat/openai/v1';        KeyEnv = 'LONGCAT_API_KEY';   KeyEnvAlt = '';             Models = @('LongCat-2.5','LongCat-2.6-Flash-Preview'); Flags = @() }
+    'glm'         = @{ Display = 'GLM';           BaseUrl = 'https://open.bigmodel.cn/api/anthropic';   OpenAIUrl = 'https://open.bigmodel.cn/api/paas/v4';       KeyEnv = 'GLM_API_KEY';       KeyEnvAlt = 'ZHIPU_API_KEY'; Models = @('glm-5.3','glm-5.3-flash','glm-5.3-turbo','glm-5.2','glm-5.1','glm-4.6','glm-4.6v','glm-4.5','glm-4.5v','glm-4.5-air','glm-4.5-flash','glm-4v-plus'); Flags = @() }
+    'kimi'        = @{ Display = 'Kimi';          BaseUrl = 'https://api.moonshot.cn/anthropic';       OpenAIUrl = 'https://api.moonshot.cn/v1';                KeyEnv = 'MOONSHOT_API_KEY';  KeyEnvAlt = '';             Models = @('kimi-k3.1-pro','kimi-k3.1-pro-highspeed','kimi-k2.7-code','kimi-k2.7-code-highspeed','kimi-k2.6','kimi-k3'); Flags = @() }
+    'minimax'     = @{ Display = 'MiniMax';       BaseUrl = 'https://api.minimax.cn/anthropic';        OpenAIUrl = 'https://api.minimax.chat/v1';               KeyEnv = 'MINIMAX_API_KEY';   KeyEnvAlt = '';             Models = @('MiniMax-M3.1-Flash','MiniMax-M3','MiniMax-M2.7'); Flags = @() }
+    'qwen'        = @{ Display = 'Qwen';          BaseUrl = 'https://dashscope.aliyuncs.com/apps/anthropic'; OpenAIUrl = 'https://dashscope.aliyuncs.com/compatible-mode/v1'; KeyEnv = 'DASHSCOPE_API_KEY'; KeyEnvAlt = '';  Models = @('qwen3.8-max','qwen3.7-plus','qwen3.8-flash','qwen3.8-omni-flash'); Flags = @() }
+    'openrouter'  = @{ Display = 'OpenRouter';    BaseUrl = 'https://openrouter.ai/api';              OpenAIUrl = 'https://openrouter.ai/api/v1';             KeyEnv = 'OPENROUTER_API_KEY'; KeyEnvAlt = '';            Models = @('anthropic/claude-sonnet-5.5','anthropic/claude-opus-5','openai/gpt-6.1-sol','google/gemini-3.1-pro-preview','x-ai/grok-4.7','deepseek/deepseek-v4-pro','qwen/qwen3.8-max-0902','moonshotai/kimi-k3','minimax/minimax-m3','z-ai/glm-5.3','nvidia/nemotron-3-super-120b-a12b','meta/muse-spark-1.2'); Flags = @('clear-api-key') }
+    'fireworks'   = @{ Display = 'Fireworks AI';  BaseUrl = 'https://api.fireworks.ai/inference';      OpenAIUrl = 'https://api.fireworks.ai/inference/v1';     KeyEnv = 'FIREWORKS_API_KEY'; KeyEnvAlt = '';             Models = @('accounts/fireworks/routers/glm-5p3-spot','accounts/fireworks/routers/kimi-latest','accounts/fireworks/routers/glm-fast-latest','accounts/fireworks/routers/glm-latest','accounts/fireworks/routers/kimi-fast-latest','accounts/fireworks/routers/minimax-latest','accounts/fireworks/routers/deepseek-flash-latest','accounts/fireworks/routers/deepseek-v4p1-flash-spot'); Flags = @('tool-search') }
+    'novita'      = @{ Display = 'Novita AI';     BaseUrl = 'https://api.novita.ai/anthropic';         OpenAIUrl = 'https://api.novita.ai/openai/v1';          KeyEnv = 'NOVITA_API_KEY';    KeyEnvAlt = '';             Models = @('qwen/qwen3.8-max','qwen/qwen3.8-27b','qwen/qwen3.8-flash','qwen/qwen3.8-2.4t-a95b','tencent/hy4-preview','zai-org/glm-5.3','zai-org/glm-5.3-flash','apodex/apodex-1.1-mini'); Flags = @() }
+    'huggingface' = @{ Display = 'Hugging Face';  BaseUrl = 'https://router.huggingface.co';           OpenAIUrl = 'https://router.huggingface.co/v1';         KeyEnv = 'HF_TOKEN';          KeyEnvAlt = '';             Models = @('openai/gpt-oss-20b','openai/gpt-oss-120b','tencent/Hy4-preview','tencent/Hy3','meta-llama/Llama-3.3-70B-Instruct','meta-llama/Llama-3.1-8B-Instruct','google/gemma-3-27b-it'); Flags = @('dual-key') }
+    'stepfun'     = @{ Display = 'StepFun';       BaseUrl = 'https://api.stepfun.com/step_plan';       OpenAIUrl = 'https://api.stepfun.com/v1';                KeyEnv = 'STEPFUN_API_KEY';   KeyEnvAlt = '';             Models = @('step-3.7-flash','step-5-preview'); Flags = @() }
+    'xiaomi'      = @{ Display = 'Xiaomi MiMo';   BaseUrl = 'https://api.xiaomimimo.com/anthropic';    OpenAIUrl = 'https://api.xiaomimimo.com/v1';            KeyEnv = 'XIAOMI_API_KEY';    KeyEnvAlt = '';             Models = @('mimo-v2.6-flash','mimo-v2.6-pro','mimo-v2.6-pro-ultraspeed'); Flags = @() }
+    'custom'      = @{ Display = '自定义';        BaseUrl = '';                                    OpenAIUrl = '';                                      KeyEnv = '';                  KeyEnvAlt = '';             Models = @(); Flags = @() }
 }
 
 $script:Provider   = ''
@@ -80,6 +81,8 @@ $script:DesktopConfigBackup = ''
 $script:DesktopConfigExisted= $false
 $script:DesktopMetaExisted   = $false
 $script:DesktopMetaBackup    = ''
+$script:MergedModels         = @()
+$script:DiscoveredNew        = @()
 
 # ---------------------------------------------------------------- output helpers
 
@@ -189,6 +192,64 @@ function Get-ApiKey {
     if ($script:ApiKey -match '"') { Die 'API key 不能包含双引号。' }
 }
 
+# ---------------------------------------------------------------- model discovery
+
+function Get-ModelsProbeUrls {
+    param($Cfg)
+    $urls = @()
+    if ($Cfg.BaseUrl)  { $b = $Cfg.BaseUrl.TrimEnd('/');  $urls += "$b/v1/models" }
+    if ($Cfg.OpenAIUrl) { $o = $Cfg.OpenAIUrl.TrimEnd('/'); $urls += "$o/models" }
+    return @($urls | Where-Object { $_ } | Select-Object -Unique)
+}
+
+function Get-DiscoveredModels {
+    param([string[]]$Urls, [string]$ApiKey)
+    foreach ($u in $Urls) {
+        if (-not $u) { continue }
+        $headers = @{
+            'Authorization'     = "Bearer $ApiKey"
+            'x-api-key'         = $ApiKey
+            'anthropic-version' = '2023-06-01'
+        }
+        try {
+            $resp = Invoke-RestMethod -Uri $u -Headers $headers -TimeoutSec 8 -ErrorAction Stop
+            $ids  = @($resp.data | ForEach-Object { if ($_.id) { [string]$_.id } })
+            if ($ids.Count -gt 0) { return @($ids | Where-Object { $_ }) }
+        } catch {
+            Write-Dim "检查新模型失败（$u），跳过。"
+        }
+    }
+    return @()
+}
+
+function Update-MergedModels {
+    $cfg = $script:ProviderCfg
+    $all = New-Object System.Collections.Generic.List[string]
+    foreach ($m in @($cfg.Models)) { if (-not $all.Contains($m)) { [void]$all.Add($m) } }
+    $new = @()
+    $discovered = @(Get-DiscoveredModels (Get-ModelsProbeUrls $cfg) $script:ApiKey)
+    foreach ($m in $discovered) {
+        if (-not $all.Contains($m)) { [void]$all.Add($m); $new += $m }
+    }
+    $script:MergedModels  = @($all)
+    $script:DiscoveredNew = @($new)
+    if ($new.Count -gt 0) {
+        Write-Ok "发现新模型：$($new -join '、')"
+    } else {
+        Write-Dim '未发现目录之外的新模型。'
+    }
+}
+
+function Get-OrderedModels {
+    $list = New-Object System.Collections.Generic.List[string]
+    if ($script:ModelSlug -ne '' -and ($script:MergedModels -contains $script:ModelSlug)) {
+        [void]$list.Add($script:ModelSlug)
+    }
+    foreach ($m in $script:MergedModels) { if ($m -ne $script:ModelSlug) { [void]$list.Add($m) } }
+    if ($list.Count -eq 0 -and $script:ModelSlug -ne '') { [void]$list.Add($script:ModelSlug) }
+    return @($list)
+}
+
 # ---------------------------------------------------------------- install / switch
 
 function Save-ClaudeConfig {
@@ -230,6 +291,12 @@ function Save-ClaudeConfig {
     $settings['env']   = $envMap
     $settings['model'] = $script:ModelSlug
 
+    $ordered = Get-OrderedModels
+    $pickerOptions = @()
+    foreach ($m in $ordered) { $pickerOptions += [ordered]@{ model = $m; label = $m } }
+    $settings['modelPicker']     = [ordered]@{ options = $pickerOptions; replaceBuiltInOptions = $true }
+    $settings['availableModels'] = @($ordered)
+
     Write-Settings $script:SettingsPath $settings
 
     Save-DesktopConfig
@@ -243,6 +310,7 @@ function Save-ClaudeConfig {
         "model_slug=$($script:ModelSlug)"
         "base_url=$($script:BaseUrl)"
         "claude_home=$($script:ClaudeHomeDir)"
+        "models=$(($ordered -join ','))"
         "desktop_config_touched=$(if ($script:DesktopConfigTouched) { 1 } else { 0 })"
         "desktop_config_existed=$(if ($script:DesktopConfigExisted) { 1 } else { 0 })"
         "desktop_config_path=$($script:DesktopConfigPath)"
@@ -276,7 +344,8 @@ function Get-DesktopModelEntries {
     if ($script:Provider -eq 'custom') {
         [void]$names.Add($script:ModelSlug)
     } else {
-        $all = @($script:ProviderCfg.Models)
+        $all = @($script:MergedModels)
+        if ($all.Count -eq 0) { $all = @($script:ProviderCfg.Models) }
         if ($script:ModelSlug -ne '' -and ($all -contains $script:ModelSlug)) {
             [void]$names.Add($script:ModelSlug)
         }
@@ -479,21 +548,14 @@ function Select-Model {
     $cfg = $script:ProviderCfg
 
     if ($script:Provider -eq 'custom') {
-        Write-Host ''
-        try { $script:BaseUrl = (Read-Host '请输入 Base URL（例如 https://api.example.com/anthropic）').Trim() }
-        catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
-        if ($script:BaseUrl -eq '') { Die 'Base URL 不能为空，已退出（未修改任何文件）。' }
-        try { $script:ModelSlug = (Read-Host '请输入模型 slug').Trim() }
-        catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
-        if ($script:ModelSlug -eq '') { Die '模型 slug 不能为空，已退出（未修改任何文件）。' }
-        return
+        return $true
     }
 
     Write-Host ''
     Write-Host '请选择模型：'
     $script:OptionMap = [ordered]@{}
     $n = 1
-    foreach ($slug in $cfg.Models) {
+    foreach ($slug in $script:MergedModels) {
         Write-Host ("  {0,2}. {1}" -f $n, $slug)
         $script:OptionMap["$n"] = $slug
         $n++
@@ -542,12 +604,29 @@ function Invoke-ClaudeSetup {
     $script:ProviderCfg = $ProviderCatalog[$script:Provider]
     Set-ProviderPaths
 
-    if ($script:Provider -ne 'custom') {
+    if ($script:Provider -eq 'custom') {
+        Write-Host ''
+        try { $script:BaseUrl = (Read-Host '请输入 Base URL（例如 https://api.example.com/anthropic）').Trim() }
+        catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
+        if ($script:BaseUrl -eq '') { Die 'Base URL 不能为空，已退出（未修改任何文件）。' }
+        try { $script:ModelSlug = (Read-Host '请输入模型 slug').Trim() }
+        catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
+        if ($script:ModelSlug -eq '') { Die '模型 slug 不能为空，已退出（未修改任何文件）。' }
+    } else {
         $script:BaseUrl = $script:ProviderCfg.BaseUrl
     }
 
     Write-Head "Claude Code $($script:ProviderCfg.Display) Setup  v$SCRIPT_VERSION"
     Write-Dim  "Claude 目录: $($script:ClaudeHomeDir)"
+
+    Get-ApiKey
+
+    if ($NoDiscover) {
+        $script:MergedModels = @($script:ProviderCfg.Models)
+    } else {
+        Write-Dim '正在检查平台是否有新模型…'
+        Update-MergedModels
+    }
 
     if (Select-Model) {
         if (Test-Path -LiteralPath $script:BackupDir) {

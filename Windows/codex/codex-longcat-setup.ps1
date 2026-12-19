@@ -345,10 +345,38 @@ $($entries -join ",`n")
 
 $ModelsJson = Get-ModelsJson
 
+function Merge-LongCatCatalog {
+    $key = ''
+    if ($env:LONGCAT_API_KEY) { $key = $env:LONGCAT_API_KEY.Trim() }
+    if (-not $key -and (Test-Path -LiteralPath $ConfigPath)) {
+        $m = Select-String -LiteralPath $ConfigPath -Pattern '^\s*experimental_bearer_token\s*=\s*"([^"]+)"' | Select-Object -First 1
+        if ($m) { $key = $m.Matches[0].Groups[1].Value }
+    }
+    if (-not $key) { return }
+    try {
+        $resp = Invoke-RestMethod -Uri 'https://api.longcat.chat/openai/v1/models' -Headers @{ Authorization = "Bearer $key" } -TimeoutSec 8 -ErrorAction Stop
+        foreach ($item in @($resp.data)) {
+            $id = [string]$item.id
+            if ($id -ne '' -and -not $ModelCatalog.Contains($id)) {
+                $ModelCatalog[$id] = @{
+                    Display        = $id
+                    Description    = 'Discovered model'
+                    SupportsSearch = $false
+                    SupportsImage  = $false
+                    ContextWindow  = 1048576
+                }
+                Write-Host "[OK] 发现新模型并已加入可选列表：$id" -ForegroundColor Green
+            }
+        }
+    } catch {
+        Write-Dim '检查 LongCat 新模型失败，跳过。'
+    }
+}
+
 function Write-ModelsJson {
     param([string]$Path)
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllText($Path, ($ModelsJson + "`n"), $utf8NoBom)
+    [System.IO.File]::WriteAllText($Path, ((Get-ModelsJson) + "`n"), $utf8NoBom)
 }
 
 function Assert-ModelsJson {
@@ -667,6 +695,7 @@ function Invoke-LongCatSwitchModel {
     $TmpModels = "$ModelsPath.longcat-tmp"
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText($TmpConfig, (($Out -join "`n") + "`n"), $utf8NoBom)
+    Merge-LongCatCatalog
     Write-ModelsJson $TmpModels
 
     try {
@@ -913,6 +942,7 @@ function Invoke-LongCatInstall {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText($TmpConfig, (($final -join "`n") + "`n"), $utf8NoBom)
 
+    Merge-LongCatCatalog
     Write-ModelsJson $TmpModels
 
     $ValidatedJson = $false

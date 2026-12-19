@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 14:51:09 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">补齐 Claude Code 的一键安装命令矩阵：新增 PowerShell / Bash 共享引擎与 13 个 Provider 的薄包装脚本；LongCat 新增官方模型 <code>LongCat-2.6-Flash-Preview</code>，并保留 <code>LongCat-2.5</code>。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/claude/claude-code-setup.ps1</code><br>
+        共享引擎：内置 13 个 Provider 的 Base URL、密钥环境变量、模型目录与特殊规则（OpenRouter 清空 <code>ANTHROPIC_API_KEY</code>、Hugging Face 双写 token、Fireworks 开启 <code>ENABLE_TOOL_SEARCH</code>）；写入 <code>~/.claude/settings.json</code> 并保留无关键；支持模型菜单、自定义 slug、备份与一键还原；备份只在首次创建，还原始终回到安装前状态。
+      </div>
+      <div class="change">
+        <strong>新增</strong> <code>Linux/claude/claude-code-setup.sh</code><br>
+        与 Windows 版等价的 Bash 共享引擎，使用 <code>jq</code> 或 <code>python3</code> 合并 JSON；缺少工具时明确报错且不写入。
+      </div>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/claude/claude-*-setup.ps1</code>（13 个）与 <code>Linux/claude/claude-*-setup.sh</code>（13 个）<br>
+        覆盖 DeepSeek、LongCat、GLM、Kimi、MiniMax、Qwen、OpenRouter、Fireworks AI、Novita AI、Hugging Face、StepFun、Xiaomi MiMo 与自定义 Provider；包装脚本只下载引擎并传入 Provider ID，对应一键命令为 <code>irm ... | iex</code> 与 <code>curl ... | bash</code>。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/codex/codex-longcat-setup.ps1</code>、<code>Linux/codex/codex-longcat-setup.sh</code><br>
+        模型目录加入 <code>LongCat-2.6-Flash-Preview</code>，保留原有 <code>LongCat-2.5</code>，Codex 侧同步可选新模型。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        Claude Code 章节扩展为完整的 Provider 表格与 Windows / Linux 全量一键命令。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

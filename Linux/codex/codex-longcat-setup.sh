@@ -31,18 +31,20 @@ BACKUP_DIRNAME="backup-longcat"
 
 # ---------------------------------------------------------------- model catalog
 
-MODELS_LIST="LongCat-2.5"
+MODELS_LIST="LongCat-2.5 LongCat-2.6-Flash-Preview"
 
 declare -A MODEL_DISPLAY=(
     [LongCat-2.5]="LongCat-2.5"
+    [LongCat-2.6-Flash-Preview]="LongCat-2.6-Flash-Preview"
 )
 
 declare -A MODEL_DESCRIPTION=(
     [LongCat-2.5]="LongCat 2.5 stable model"
+    [LongCat-2.6-Flash-Preview]="LongCat 2.6 Flash Preview"
 )
 
-MODEL_SUPPORTS_IMAGE="LongCat-2.5"
-MODEL_SUPPORTS_SEARCH="LongCat-2.5"
+MODEL_SUPPORTS_IMAGE="LongCat-2.5 LongCat-2.6-Flash-Preview"
+MODEL_SUPPORTS_SEARCH="LongCat-2.5 LongCat-2.6-Flash-Preview"
 
 # ---------------------------------------------------------------- source common library and run
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-14 00:01:32 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">新增 Claude Code 接入美团 LongCat 的一键安装脚本（Windows PowerShell 与 Linux/macOS Bash），把 Anthropic 兼容接口写入 <code>~/.claude/settings.json</code>，并在 README 中补充可分享的一键命令。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/claude/claude-longcat-setup.ps1</code><br>
+        交互式安装器：优先读取 <code>LONGCAT_API_KEY</code>，否则提示输入；模型菜单默认 <code>LongCat-2.5</code>，支持自定义 slug 与一键还原；写入 <code>settings.json</code> 的 <code>env.ANTHROPIC_BASE_URL</code>（<code>https://api.longcat.chat/anthropic</code>）、<code>env.ANTHROPIC_AUTH_TOKEN</code>、<code>env.ANTHROPIC_MODEL</code> 及顶层 <code>model</code>，保留已有无关键；安装前备份到 <code>backup-longcat/</code>。
+      </div>
+      <div class="change">
+        <strong>新增</strong> <code>Linux/claude/claude-longcat-setup.sh</code><br>
+        与 Windows 版等价的 Bash 安装器，使用 <code>jq</code> 或 <code>python3</code> 合并 JSON，缺少工具时明确报错且不写入；同样支持备份、切换模型与还原。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        在“使用方式”中新增“Claude Code（LongCat）”小节，给出 <code>irm ... | iex</code> 与 <code>curl ... | bash</code> 两条一键命令。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

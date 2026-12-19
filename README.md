@@ -63,6 +63,114 @@ cargo build --release
 .\target\release\codex-setup-gui.exe  # Windows
 ```
 
+### Claude Code
+
+共享引擎：`Windows/claude/claude-code-setup.ps1` 与 `Linux/claude/claude-code-setup.sh`，各平台包装脚本只负责传入 Provider ID。
+
+| Provider | Base URL | 密钥环境变量 |
+|----------|----------|--------------|
+| DeepSeek | `https://api.deepseek.com/anthropic` | `DEEPSEEK_API_KEY` |
+| LongCat | `https://api.longcat.chat/anthropic` | `LONGCAT_API_KEY` |
+| GLM | `https://open.bigmodel.cn/api/anthropic` | `GLM_API_KEY` 或 `ZHIPU_API_KEY` |
+| Kimi | `https://api.moonshot.cn/anthropic` | `MOONSHOT_API_KEY` |
+| MiniMax | `https://api.minimax.cn/anthropic` | `MINIMAX_API_KEY` |
+| Qwen | `https://dashscope.aliyuncs.com/apps/anthropic` | `DASHSCOPE_API_KEY` |
+| OpenRouter | `https://openrouter.ai/api` | `OPENROUTER_API_KEY` |
+| Fireworks AI | `https://api.fireworks.ai/inference` | `FIREWORKS_API_KEY` |
+| Novita AI | `https://api.novita.ai/anthropic` | `NOVITA_API_KEY` |
+| Hugging Face | `https://router.huggingface.co` | `HF_TOKEN` |
+| StepFun | `https://api.stepfun.com/step_plan` | `STEPFUN_API_KEY` |
+| Xiaomi MiMo | `https://api.xiaomimimo.com/anthropic` | `XIAOMI_API_KEY` |
+| 自定义 | 用户输入 | 用户输入 |
+
+Windows（PowerShell）：
+
+```powershell
+# DeepSeek
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-deepseek-setup.ps1 | iex
+
+# LongCat（可选 LongCat-2.5 / LongCat-2.6-Flash-Preview）
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-longcat-setup.ps1 | iex
+
+# GLM
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-glm-setup.ps1 | iex
+
+# Kimi
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-kimi-setup.ps1 | iex
+
+# MiniMax
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-minimax-setup.ps1 | iex
+
+# Qwen
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-qwen-setup.ps1 | iex
+
+# OpenRouter
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-openrouter-setup.ps1 | iex
+
+# Fireworks AI
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-fireworks-setup.ps1 | iex
+
+# Novita AI
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-novita-setup.ps1 | iex
+
+# Hugging Face
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-huggingface-setup.ps1 | iex
+
+# StepFun
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-stepfun-setup.ps1 | iex
+
+# Xiaomi MiMo
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-xiaomi-setup.ps1 | iex
+
+# 自定义 Provider
+irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-custom-setup.ps1 | iex
+```
+
+Linux / macOS（Bash）：
+
+```bash
+# DeepSeek
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-deepseek-setup.sh | bash
+
+# LongCat（可选 LongCat-2.5 / LongCat-2.6-Flash-Preview）
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-longcat-setup.sh | bash
+
+# GLM
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-glm-setup.sh | bash
+
+# Kimi
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-kimi-setup.sh | bash
+
+# MiniMax
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-minimax-setup.sh | bash
+
+# Qwen
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-qwen-setup.sh | bash
+
+# OpenRouter
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-openrouter-setup.sh | bash
+
+# Fireworks AI
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-fireworks-setup.sh | bash
+
+# Novita AI
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-novita-setup.sh | bash
+
+# Hugging Face
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-huggingface-setup.sh | bash
+
+# StepFun
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-stepfun-setup.sh | bash
+
+# Xiaomi MiMo
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-xiaomi-setup.sh | bash
+
+# 自定义 Provider
+curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-custom-setup.sh | bash
+```
+
+脚本会把所选 Provider 的 Anthropic 兼容接口写入 `~/.claude/settings.json`（可通过 `CLAUDE_CONFIG_DIR` 指定配置目录）；Windows 上还会把同一套配置写入 Claude 桌面版的 3P 本地配置 `%LOCALAPPDATA%\Claude-3p\configLibrary\`，让 CLI 和桌面端同时可用。安装前自动备份；再次运行可切换模型或自定义 slug，选择 9 会连同桌面端配置一起还原。改完桌面端需完全退出后重新打开才会生效；未检测到桌面版时只配置 CLI。Linux/macOS 会打印桌面端手动配置要点。xAI 与 Meta Model API 暂不提供 Claude Code 脚本。
+
 ### Windows (PowerShell)
 
 ```powershell

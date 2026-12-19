@@ -571,6 +571,7 @@ select_model() {
 
     echo ''
     echo '请选择模型：'
+    write_dim '该平台的全部模型都会写入可选列表，这里只决定默认启动的那一个。'
     local -a opts=()
     local n=1 slug
     local merged="$MERGED_MODELS"
@@ -580,6 +581,7 @@ select_model() {
         opts+=("$slug")
         n=$((n + 1))
     done
+    echo '  0.  全部模型都加入（默认使用列表第一个）'
     echo '  99. 自定义模型（手动输入 slug）'
     echo '  9.  恢复默认配置'
     echo ''
@@ -587,7 +589,7 @@ select_model() {
     local choice attempt=0
     while true; do
         read -rp "输入 1-$((n - 1)) / 99 / 9: " choice
-        if [[ "$choice" == "9" || "$choice" == "99" ]]; then
+        if [[ "$choice" == "0" || "$choice" == "9" || "$choice" == "99" ]]; then
             break
         fi
         if [[ "$choice" =~ ^[0-9]+$ ]] && (( choice >= 1 && choice < n )); then
@@ -598,12 +600,15 @@ select_model() {
         if [[ $attempt -ge 3 ]]; then
             die "无效选择，已退出（未修改任何文件）。"
         fi
-        write_warn "无效输入，请输入 1-$((n - 1))、99 或 9。"
+        write_warn "无效输入，请输入 0-$((n - 1))、99 或 9。"
     done
 
     if [[ "$choice" == "9" ]]; then
         do_restore
         return 1
+    fi
+    if [[ "$choice" == "0" ]]; then
+        if [[ -n "$merged" ]]; then MODEL_SLUG="$(echo "$merged" | awk '{print $1}')"; fi
     fi
     if [[ "$choice" == "99" ]]; then
         read -rp "请输入自定义模型 slug: " MODEL_SLUG

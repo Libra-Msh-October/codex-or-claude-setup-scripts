@@ -1513,6 +1513,7 @@ show_model_menu() {
         idx=$((idx + 1))
     done
     echo "  99. 自定义模型（手动输入 slug）"
+
     echo "  9.  恢复默认的 Codex 配置"
     echo ''
 
@@ -1520,6 +1521,7 @@ show_model_menu() {
     local attempt=0
     while true; do
         read -rp "输入 1-$((idx - 1)) / 99 / 9（9 为还原）: " choice
+
         # Validate
         if [[ "$choice" == "9" || "$choice" == "99" ]]; then
             break
@@ -1640,6 +1642,7 @@ handle_custom_provider() {
     echo ''
     local mchoice=""
     read -rp "输入 1 或 2: " mchoice
+
     case "$mchoice" in
         1)
             read -rp "请输入模型 slug: " MODEL_SLUG

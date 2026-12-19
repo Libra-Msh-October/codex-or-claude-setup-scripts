@@ -1082,7 +1082,9 @@ function Invoke-KimiMain {
         Write-Host ("  {0,2}. {1,-28} - {2}" -f $idx, $slug, $desc)
         $idx++
     }
+    Write-Host '  0.  全部模型都加入（默认使用列表第一个）'
     Write-Host "  99. 自定义模型（手动输入 slug）"
+
     Write-Host '   9. 恢复默认的 Codex 配置（删除 kimi 相关配置）'
     Write-Host ''
 
@@ -1091,6 +1093,8 @@ function Invoke-KimiMain {
     while ($true) {
         try {
             $choice = Read-Host "输入 1..$catalogCount / 99 / 9"
+            if ($choice -eq '0' -or $choice -eq '') { $choice = '1' }
+
         } catch {
             Die '无法读取输入（非交互环境），已退出（未修改任何文件）。'
         }

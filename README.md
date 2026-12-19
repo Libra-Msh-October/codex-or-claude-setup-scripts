@@ -169,11 +169,11 @@ curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-s
 curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-custom-setup.sh | bash
 ```
 
-脚本会把所选 Provider 的 Anthropic 兼容接口写入 `~/.claude/settings.json`（可通过 `CLAUDE_CONFIG_DIR` 指定配置目录）；Windows 上还会把同一套配置写入 Claude 桌面版的 3P 本地配置 `%LOCALAPPDATA%\Claude-3p\configLibrary\`，让 CLI 和桌面端同时可用。`settings.json` 会写入 `modelPicker` / `availableModels`，把该平台所有模型都列进 `/model` 选择器（默认模型是你选的那个），换模型无需重跑命令；桌面端模型选择器同样列出全部模型。
+脚本会把所选 Provider 的 Anthropic 兼容接口写入 `~/.claude/settings.json`（可通过 `CLAUDE_CONFIG_DIR` 指定配置目录）；Windows 上还会把同一套配置写入 Claude 桌面版的 3P 本地配置 `%LOCALAPPDATA%\Claude-3p\configLibrary\`，让 CLI 和桌面端同时可用。`settings.json` 会写入 `modelPicker` / `availableModels`，把该平台所有模型都列进 `/model` 选择器，换模型无需重跑命令；桌面端模型选择器同样列出全部模型。菜单里的 `0` 是“全部模型都加入（默认使用列表第一个）”，其余编号用来指定默认启动的那一个。
 
 每次运行都会向平台 `/v1/models` 探测是否有新模型，发现后自动加入 CLI 与桌面端的可选列表；想跳过探测可在命令后加 `-NoDiscover`（PowerShell）或 `--no-discover`（Bash）。安装前自动备份；选择 9 会连同桌面端配置一起还原。改完桌面端需完全退出后重新打开才会生效；未检测到桌面版时只配置 CLI。Linux/macOS 会打印桌面端手动配置要点。xAI 与 Meta Model API 暂不提供 Claude Code 脚本。
 
-Codex 侧：所有平台脚本在写入 `models.json` 前会自动探测该平台的 `/v1/models`，发现目录外的新模型就补进可选列表，无需手动改脚本；请求失败会静默跳过，不影响安装。
+Codex 侧：所有平台脚本在写入 `models.json` 前会自动探测该平台的 `/v1/models`，发现目录外的新模型就补进可选列表，无需手动改脚本；请求失败会静默跳过，不影响安装。菜单同样提供 `0. 全部模型都加入（默认使用列表第一个）`。
 
 ### Windows (PowerShell)
 

@@ -1091,6 +1091,9 @@ function Invoke-MiniMaxMain {
         $idx++
     }
 
+    $allIdx = 0
+    Write-Host "  $allIdx. 全部模型都加入（默认使用列表第一个）"
+
     $customIdx = 99
     Write-Host "  $customIdx. 自定义模型（手动输入 slug）"
     $restoreIdx = $idx
@@ -1099,13 +1102,14 @@ function Invoke-MiniMaxMain {
 
     $choice = ''
     $attempt = 0
-    $validChoices = @($menuMap.Keys) + @("$customIdx") + @("$restoreIdx")
+    $validChoices = @('0') + @($menuMap.Keys) + @("$customIdx") + @("$restoreIdx")
     while ($true) {
         try {
             $choice = Read-Host "输入 $($validChoices -join ' / ')"
         } catch {
             Die '无法读取输入（非交互环境），已退出（未修改任何文件）。'
         }
+        if ($choice -eq '0' -or $choice -eq '') { $choice = '1' }
         if ($choice -in $validChoices) { break }
         $attempt++
         if ($attempt -ge 3) { Die '无效选择，已退出（未修改任何文件）。' }

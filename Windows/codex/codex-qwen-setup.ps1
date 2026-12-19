@@ -1091,7 +1091,9 @@ function Invoke-QwenMain {
         Write-Host "  $label$pad- $($info.Description)"
         $idx++
     }
+    Write-Host '  0.  全部模型都加入（默认使用列表第一个）'
     Write-Host '  99. 自定义模型（手动输入 slug）'
+
     Write-Host '  9.  恢复默认的 Codex 配置（删除 qwen 相关配置）'
     Write-Host ''
 
@@ -1102,6 +1104,8 @@ function Invoke-QwenMain {
     while ($true) {
         try {
             $choice = Read-Host "输入 $($validChoices -join ' / ')"
+            if ($choice -eq '0' -or $choice -eq '') { $choice = '1' }
+
         } catch {
             Die '无法读取输入（非交互环境），已退出（未修改任何文件）。'
         }

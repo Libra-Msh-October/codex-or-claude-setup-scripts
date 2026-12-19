@@ -553,6 +553,7 @@ function Select-Model {
 
     Write-Host ''
     Write-Host '请选择模型：'
+    Write-Dim '该平台的全部模型都会写入可选列表，这里只决定默认启动的那一个。'
     $script:OptionMap = [ordered]@{}
     $n = 1
     foreach ($slug in $script:MergedModels) {
@@ -560,6 +561,7 @@ function Select-Model {
         $script:OptionMap["$n"] = $slug
         $n++
     }
+    Write-Host '  0.  全部模型都加入（默认使用列表第一个）'
     Write-Host '  99. 自定义模型（手动输入 slug）'
     Write-Host '  9.  恢复默认配置'
     Write-Host ''
@@ -567,16 +569,19 @@ function Select-Model {
     $choice = ''
     $attempt = 0
     while ($true) {
-        try { $choice = Read-Host "输入 1-$($n - 1) / 99 / 9" }
+        try { $choice = Read-Host "输入 0-$($n - 1) / 99 / 9" }
         catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
-        if ($choice -in @('9','99') -or $script:OptionMap.Contains($choice)) { break }
+        if ($choice -in @('0','9','99') -or $script:OptionMap.Contains($choice)) { break }
         $attempt++
         if ($attempt -ge 3) { Die '无效选择，已退出（未修改任何文件）。' }
-        Write-Warn2 "无效输入，请输入 1-$($n - 1)、99 或 9。"
+        Write-Warn2 "无效输入，请输入 0-$($n - 1)、99 或 9。"
     }
 
     if ($choice -eq '9') { Invoke-ProviderRestore; return $false }
-    if ($choice -eq '99') {
+    if ($choice -eq '0') {
+        $all = @($script:MergedModels)
+        if ($all.Count -gt 0) { $script:ModelSlug = $all[0] }
+    } elseif ($choice -eq '99') {
         try { $script:ModelSlug = (Read-Host '请输入自定义模型 slug').Trim() }
         catch { Die '无法读取输入（非交互环境），已退出（未修改任何文件）。' }
         if ($script:ModelSlug -eq '') { Die '模型 slug 不能为空，已退出（未修改任何文件）。' }

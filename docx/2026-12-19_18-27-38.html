@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 18:27:38 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">安装菜单新增“0. 全部模型都加入（默认使用列表第一个）”。所有模型本来就会写入可选列表，这个入口让“全选”成为显式操作；Claude 与 Codex 全平台命令均已支持。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/claude/claude-code-setup.ps1</code> / <code>Linux/claude/claude-code-setup.sh</code><br>
+        模型菜单增加 <code>0</code> 选项：选中后仍以列表第一个模型为默认启动，但明确表示“全部模型都加入”；同时提示文案说明“全部模型都会写入可选列表，这里只决定默认启动的那一个”。
+      </div>
+      <div class="change">
+        <strong>修改</strong> Codex 全平台脚本（Windows 13 个、Linux 14 个）<br>
+        同样在模型菜单加入 <code>0. 全部模型都加入</code>，输入 <code>0</code>（或空回车）按第一个模型处理；MiniMax 的菜单结构不同，单独按其 <code>menuMap</code> 适配；custom Provider 不加入该选项。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        说明 <code>0</code> 的含义与“全部模型进入可选列表”的行为。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        Claude 实跑 LongCat：菜单显示 <code>0</code>，选择后 <code>model=LongCat-2.5</code> 且 <code>modelPicker</code> 仍含两个模型；随后切回 2 恢复默认 2.6。Linux codex 全部 <code>bash -n</code> 通过；Windows codex 仅 glm/kimi/qwen 存在与 HEAD 一致的既有解析差异。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

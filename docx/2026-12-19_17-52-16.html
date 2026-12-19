@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 17:52:16 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">把“自动发现新模型”铺满 Codex 全平台：除已支持的 LongCat 外，其余 Provider 的 Windows / Linux 脚本在安装或切换时都会探测本平台模型接口，把新模型补进可选列表。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>修改</strong> <code>Windows/codex/*.ps1</code>（13 个）<br>
+        在写 <code>models.json</code> 前调用新增的 <code>Merge-DiscoveredModels</code>：按 <code>$PROVIDER_ID</code> 选择平台 <code>/v1/models</code> 端点，用配置中的 bearer token 拉取 <code>data[].id</code>，目录外的新模型按默认元数据加入 <code>$ModelCatalog</code>；失败静默跳过。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>Linux/codex/*.sh</code>（14 个）<br>
+        同样在 <code>generate_models_json</code> 前调用 <code>discover_provider_models</code>，用 <code>jq</code> 或 <code>python</code> 解析并合并到 <code>MODELS_LIST</code> / <code>MODEL_DISPLAY</code> / <code>MODEL_DESCRIPTION</code> / 图像与搜索支持列表。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        Codex 章节改为“所有平台脚本都会自动探测”。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        修复批量写入时的换行转义后，全部 Windows codex 脚本通过 PowerShell 解析（glm/kimi/qwen 的报错经与 HEAD 对比确认为既有 here-string 解析差异，非本次引入），全部 Linux codex 脚本通过 <code>bash -n</code>；隔离 <code>CODEX_HOME</code> 实跑 DeepSeek 安装成功并生成 7 个模型的 <code>models.json</code>，无效 key 下发现步骤按预期静默跳过。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

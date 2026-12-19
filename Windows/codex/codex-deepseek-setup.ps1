@@ -350,6 +350,49 @@ function Get-ModelsJson {
     return ($catalog | ConvertTo-Json -Depth 20 -Compress)
 }
 
+function Merge-DiscoveredModels {
+    $url = switch ($PROVIDER_ID) {
+        'deepseek'    { 'https://api.deepseek.com/v1/models' }
+        'glm'         { 'https://open.bigmodel.cn/api/paas/v4/models' }
+        'kimi'        { 'https://api.moonshot.cn/v1/models' }
+        'minimax'     { 'https://api.minimax.chat/v1/models' }
+        'qwen'        { 'https://dashscope.aliyuncs.com/compatible-mode/v1/models' }
+        'openrouter'  { 'https://openrouter.ai/api/v1/models' }
+        'fireworks'   { 'https://api.fireworks.ai/inference/v1/models' }
+        'novita'      { 'https://api.novita.ai/openai/v1/models' }
+        'huggingface' { 'https://router.huggingface.co/v1/models' }
+        'stepfun'     { 'https://api.stepfun.com/v1/models' }
+        'xiaomi'      { 'https://api.xiaomimimo.com/v1/models' }
+        'xai'         { 'https://api.x.ai/v1/models' }
+        'meta'        { 'https://api.meta.ai/v1/models' }
+        default       { '' }
+    }
+    if (-not $url) { return }
+    $key = ''
+    if (Test-Path -LiteralPath $ConfigPath) {
+        $m = Select-String -LiteralPath $ConfigPath -Pattern '^\s*experimental_bearer_token\s*=\s*"([^"]+)"' | Select-Object -First 1
+        if ($m) { $key = $m.Matches[0].Groups[1].Value }
+    }
+    if (-not $key) { return }
+    try {
+        $resp = Invoke-RestMethod -Uri $url -Headers @{ Authorization = "Bearer $key" } -TimeoutSec 8 -ErrorAction Stop
+        foreach ($item in @($resp.data)) {
+            $id = [string]$item.id
+            if ($id -ne '' -and -not $ModelCatalog.Contains($id)) {
+                $ModelCatalog[$id] = @{
+                    Display = $id
+                    Description = 'Discovered model'
+                    SupportsSearch = $false
+                    SupportsImage = $false
+                    ContextWindow = 1048576
+                }
+                Write-Host "[OK] 发现新模型并已加入可选列表：$id" -ForegroundColor Green
+            }
+        }
+    } catch {
+        Write-Dim '检查平台新模型失败，跳过。'
+    }
+}
 function Write-ModelsJson {
     param([string]$Path)
     # Codex reads UTF-8; UTF8Encoding($false) avoids the BOM on PS 5.1
@@ -712,7 +755,9 @@ function Invoke-DeepSeekSwitchModel {
     $TmpModels = "$ModelsPath.deepseek-tmp"
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText($TmpConfig, (($Out -join "`n") + "`n"), $utf8NoBom)
+    Merge-DiscoveredModels
     Write-ModelsJson $TmpModels
+
 
     try {
         Assert-ModelsJson $TmpModels
@@ -993,7 +1038,9 @@ function Invoke-DeepSeekInstall {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     [System.IO.File]::WriteAllText($TmpConfig, (($final -join "`n") + "`n"), $utf8NoBom)
 
+    Merge-DiscoveredModels
     Write-ModelsJson $TmpModels
+
 
     # ---- validation
 

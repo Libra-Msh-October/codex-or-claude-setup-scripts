@@ -806,6 +806,61 @@ EOENTRY
     echo "{\"models\":[$entries]}"
 }
 
+discover_provider_models() {
+    local url='' key='' body ids m
+    case "$PROVIDER_ID" in
+        deepseek) url='https://api.deepseek.com/v1/models' ;;
+        glm) url='https://open.bigmodel.cn/api/paas/v4/models' ;;
+        kimi) url='https://api.moonshot.cn/v1/models' ;;
+        minimax) url='https://api.minimax.chat/v1/models' ;;
+        qwen) url='https://dashscope.aliyuncs.com/compatible-mode/v1/models' ;;
+        openrouter) url='https://openrouter.ai/api/v1/models' ;;
+        fireworks) url='https://api.fireworks.ai/inference/v1/models' ;;
+        novita) url='https://api.novita.ai/openai/v1/models' ;;
+        huggingface) url='https://router.huggingface.co/v1/models' ;;
+        stepfun) url='https://api.stepfun.com/v1/models' ;;
+        xiaomi) url='https://api.xiaomimimo.com/v1/models' ;;
+        xai) url='https://api.x.ai/v1/models' ;;
+        meta) url='https://api.meta.ai/v1/models' ;;
+        *) url='' ;;
+    esac
+    [[ -n "$url" ]] || return 0
+    [[ $HAS_JQ -eq 1 || $HAS_PYTHON -eq 1 ]] || return 0
+    if [[ -f "$CONFIG_PATH" ]]; then
+        key="$(sed -n -E 's/^[[:space:]]*experimental_bearer_token[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$CONFIG_PATH" | head -n1)"
+    fi
+    [[ -n "$key" ]] || return 0
+    body="$(curl -fsS --max-time 8 -H "Authorization: Bearer $key" "$url" 2>/dev/null || true)"
+    if [[ -z "$body" ]]; then
+        write_dim '检查平台新模型失败，跳过。'
+        return 0
+    fi
+    if [[ $HAS_JQ -eq 1 ]]; then
+        ids="$(printf '%s' "$body" | jq -r '(.data // [])[] | .id // empty' 2>/dev/null || true)"
+    else
+        ids="$("$PYTHON_BIN" - "$body" <<'PY' 2>/dev/null || true
+import json,sys
+try:
+    d=json.loads(sys.argv[1]); print('\n'.join(str(x.get('id')) for x in (d.get('data') or []) if x.get('id')))
+except Exception:
+    pass
+PY
+)"
+    fi
+    for m in $ids; do
+        case " $MODELS_LIST " in
+            *" $m "*) ;;
+            *)
+                MODELS_LIST="$MODELS_LIST $m"
+                MODEL_DISPLAY[$m]="$m"
+                MODEL_DESCRIPTION[$m]='Discovered model'
+                MODEL_SUPPORTS_IMAGE="$MODEL_SUPPORTS_IMAGE $m"
+                MODEL_SUPPORTS_SEARCH="$MODEL_SUPPORTS_SEARCH $m"
+                echo -e "${C_GREEN}[OK]${C_RESET} 发现新模型并已加入可选列表：$m"
+                ;;
+        esac
+    done
+}
 generate_models_json() {
     if [[ $HAS_JQ -eq 1 ]]; then
         generate_models_json_jq
@@ -1231,7 +1286,9 @@ do_install() {
     process_toml_install "$CONFIG_PATH" "$tmp_config"
 
     # Generate models.json
+    discover_provider_models
     generate_models_json > "$tmp_models"
+
 
     # Validate JSON
     local validated=0
@@ -1446,7 +1503,9 @@ do_switch_model() {
     printf '%s\n' "${out[@]}" > "$tmp_config"
 
     # Generate models.json
+    discover_provider_models
     generate_models_json > "$tmp_models"
+
 
     # Commit
     mv -f "$tmp_models" "$MODELS_PATH"

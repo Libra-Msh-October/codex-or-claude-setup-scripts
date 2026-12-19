@@ -1,4 +1,4 @@
-﻿# MIT License
+# MIT License
 #
 # Copyright (c) 2026 msh (https://github.com/techmsh)
 #
@@ -46,7 +46,7 @@ if ($PSVersionTable.PSVersion.Major -ge 7) {
 }
 
 $SCRIPT_VERSION = '1.1.0'
-$ENGINE_URL     = 'https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-code-setup.ps1'
+$ENGINE_URL     = 'https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-code-setup.ps1'
 $ABORT_SENTINEL = '__CLAUDE_SETUP_ABORT__'
 
 # Flags:

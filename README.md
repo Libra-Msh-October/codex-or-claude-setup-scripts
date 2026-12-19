@@ -87,86 +87,86 @@ Windows（PowerShell）：
 
 ```powershell
 # DeepSeek
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-deepseek-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-deepseek-setup.ps1 | iex
 
 # LongCat（可选 LongCat-2.5 / LongCat-2.6-Flash-Preview）
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-longcat-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-longcat-setup.ps1 | iex
 
 # GLM
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-glm-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-glm-setup.ps1 | iex
 
 # Kimi
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-kimi-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-kimi-setup.ps1 | iex
 
 # MiniMax
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-minimax-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-minimax-setup.ps1 | iex
 
 # Qwen
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-qwen-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-qwen-setup.ps1 | iex
 
 # OpenRouter
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-openrouter-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-openrouter-setup.ps1 | iex
 
 # Fireworks AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-fireworks-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-fireworks-setup.ps1 | iex
 
 # Novita AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-novita-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-novita-setup.ps1 | iex
 
 # Hugging Face
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-huggingface-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-huggingface-setup.ps1 | iex
 
 # StepFun
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-stepfun-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-stepfun-setup.ps1 | iex
 
 # Xiaomi MiMo
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-xiaomi-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-xiaomi-setup.ps1 | iex
 
 # 自定义 Provider
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/claude/claude-custom-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-custom-setup.ps1 | iex
 ```
 
 Linux / macOS（Bash）：
 
 ```bash
 # DeepSeek
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-deepseek-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-deepseek-setup.sh | bash
 
 # LongCat（可选 LongCat-2.5 / LongCat-2.6-Flash-Preview）
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-longcat-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-longcat-setup.sh | bash
 
 # GLM
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-glm-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-glm-setup.sh | bash
 
 # Kimi
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-kimi-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-kimi-setup.sh | bash
 
 # MiniMax
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-minimax-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-minimax-setup.sh | bash
 
 # Qwen
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-qwen-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-qwen-setup.sh | bash
 
 # OpenRouter
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-openrouter-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-openrouter-setup.sh | bash
 
 # Fireworks AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-fireworks-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-fireworks-setup.sh | bash
 
 # Novita AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-novita-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-novita-setup.sh | bash
 
 # Hugging Face
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-huggingface-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-huggingface-setup.sh | bash
 
 # StepFun
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-stepfun-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-stepfun-setup.sh | bash
 
 # Xiaomi MiMo
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-xiaomi-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-xiaomi-setup.sh | bash
 
 # 自定义 Provider
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-custom-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-custom-setup.sh | bash
 ```
 
 脚本会把所选 Provider 的 Anthropic 兼容接口写入 `~/.claude/settings.json`（可通过 `CLAUDE_CONFIG_DIR` 指定配置目录）；Windows 上还会把同一套配置写入 Claude 桌面版的 3P 本地配置 `%LOCALAPPDATA%\Claude-3p\configLibrary\`，让 CLI 和桌面端同时可用。安装前自动备份；再次运行可切换模型或自定义 slug，选择 9 会连同桌面端配置一起还原。改完桌面端需完全退出后重新打开才会生效；未检测到桌面版时只配置 CLI。Linux/macOS 会打印桌面端手动配置要点。xAI 与 Meta Model API 暂不提供 Claude Code 脚本。
@@ -175,7 +175,7 @@ curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Li
 
 ```powershell
 # 一键安装（推荐）
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-deepseek-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-deepseek-setup.ps1 | iex
 
 # 或手动运行
 .\Windows\codex\codex-deepseek-setup.ps1
@@ -185,28 +185,28 @@ irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/c
 
 ```powershell
 # OpenRouter
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-openrouter-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-openrouter-setup.ps1 | iex
 
 # xAI / Grok
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-xai-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-xai-setup.ps1 | iex
 
 # Fireworks AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-fireworks-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-fireworks-setup.ps1 | iex
 
 # Novita AI
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-novita-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-novita-setup.ps1 | iex
 
 # Hugging Face
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-huggingface-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-huggingface-setup.ps1 | iex
 
 # Meta Model API
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-meta-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-meta-setup.ps1 | iex
 
 # StepFun
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-stepfun-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-stepfun-setup.ps1 | iex
 
 # Xiaomi MiMo
-irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex/codex-xiaomi-setup.ps1 | iex
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-xiaomi-setup.ps1 | iex
 ```
 
 脚本会优先读取对应环境变量；未设置时会提示输入 API Key：
@@ -226,28 +226,28 @@ irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/c
 
 ```bash
 # OpenRouter
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-openrouter-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-openrouter-setup.sh | bash
 
 # xAI / Grok
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-xai-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-xai-setup.sh | bash
 
 # Fireworks AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-fireworks-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-fireworks-setup.sh | bash
 
 # Novita AI
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-novita-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-novita-setup.sh | bash
 
 # Hugging Face
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-huggingface-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-huggingface-setup.sh | bash
 
 # Meta Model API
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-meta-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-meta-setup.sh | bash
 
 # StepFun
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-stepfun-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-stepfun-setup.sh | bash
 
 # Xiaomi MiMo
-curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/codex/codex-xiaomi-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-xiaomi-setup.sh | bash
 ```
 
 ## 功能
@@ -275,7 +275,7 @@ curl -fsSL https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Li
 
 ```bash
 # 克隆仓库
-git clone https://github.com/techmsh/codex--custom-setup.git
+git clone https://github.com/Libra-Msh-October/codex-or-claude-setup-scripts.git
 cd codex--custom-setup/GUI
 
 # 构建

@@ -18,7 +18,7 @@ export LANG="${LANG:-en_US.UTF-8}"
 export LC_ALL="${LC_ALL:-en_US.UTF-8}"
 
 SCRIPT_VERSION="1.1.0"
-ENGINE_URL="https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Linux/claude/claude-code-setup.sh"
+ENGINE_URL="https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-code-setup.sh"
 
 # ---------------------------------------------------------------- color helpers
 

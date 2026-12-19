@@ -32,7 +32,7 @@ if ($PSVersionTable.PSVersion.Major -ge 7) {
 <#
 Codex xAI Setup -- configuration manager (Windows)
 
-Run:  irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-xai-setup.ps1 | iex
+Run:  irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex-xai-setup.ps1 | iex
 
 After launch, pick a menu item:
   1..N = use a specific xAI model    99 = custom model (enter slug manually)    9 = restore default config
@@ -51,8 +51,8 @@ $PROVIDER_ID         = 'xai'
 $DEFAULT_BASE_URL    = 'https://api.x.ai/v1'
 $BACKUP_DIRNAME      = 'backup-xai'
 
-$SCRIPT_URL  = 'https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-xai-setup.ps1'
-$INSTALL_CMD = 'irm https://raw.githubusercontent.com/techmsh/codex--custom-setup/main/Windows/codex-xai-setup.ps1 | iex'
+$SCRIPT_URL  = 'https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex-xai-setup.ps1'
+$INSTALL_CMD = 'irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex-xai-setup.ps1 | iex'
 
 $ABORT_SENTINEL = '___SETUP_ABORT__'
 

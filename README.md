@@ -48,6 +48,7 @@ codex-or-claude-setup-scripts/
 | Meta Model API | `meta` | `https://api.meta.ai/v1` | 6 |
 | StepFun | `stepfun` | `https://api.stepfun.ai/v1` | 2 |
 | Xiaomi MiMo | `xiaomi` | `https://api.xiaomimimo.com/v1` | 3 |
+| Ant Ling 百灵 | `antling` | `https://api.ant-ling.com/v1/` | 5 |
 | 自定义 | 用户定义 | 用户定义 | ∞ |
 
 ## 使用方式
@@ -81,6 +82,7 @@ cargo build --release
 | Hugging Face | `https://router.huggingface.co` | `HF_TOKEN` |
 | StepFun | `https://api.stepfun.com/step_plan` | `STEPFUN_API_KEY` |
 | Xiaomi MiMo | `https://api.xiaomimimo.com/anthropic` | `XIAOMI_API_KEY` |
+| Ant Ling 百灵 | `https://api.ant-ling.com/anthropic` | `ANT_LING_API_KEY` |
 | 自定义 | 用户输入 | 用户输入 |
 
 Windows（PowerShell）：
@@ -121,6 +123,9 @@ irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-sc
 
 # Xiaomi MiMo
 irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-xiaomi-setup.ps1 | iex
+
+# Ant Ling 百灵
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-antling-setup.ps1 | iex
 
 # 自定义 Provider
 irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/claude/claude-custom-setup.ps1 | iex
@@ -164,6 +169,9 @@ curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-s
 
 # Xiaomi MiMo
 curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-xiaomi-setup.sh | bash
+
+# Ant Ling 百灵
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-antling-setup.sh | bash
 
 # 自定义 Provider
 curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/claude/claude-custom-setup.sh | bash
@@ -211,6 +219,9 @@ irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-sc
 
 # Xiaomi MiMo
 irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-xiaomi-setup.ps1 | iex
+
+# Ant Ling 百灵
+irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Windows/codex/codex-antling-setup.ps1 | iex
 ```
 
 脚本会优先读取对应环境变量；未设置时会提示输入 API Key：
@@ -225,6 +236,7 @@ irm https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-sc
 | Meta Model API | `META_MODEL_API_KEY` 或 `MODEL_API_KEY` |
 | StepFun | `STEPFUN_API_KEY` |
 | Xiaomi MiMo | `XIAOMI_API_KEY` |
+| Ant Ling 百灵 | `ANT_LING_API_KEY` |
 
 ### Linux/macOS (Bash)
 
@@ -252,6 +264,9 @@ curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-s
 
 # Xiaomi MiMo
 curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-xiaomi-setup.sh | bash
+
+# Ant Ling 百灵
+curl -fsSL https://raw.githubusercontent.com/Libra-Msh-October/codex-or-claude-setup-scripts/main/Linux/codex/codex-antling-setup.sh | bash
 ```
 
 ## 功能

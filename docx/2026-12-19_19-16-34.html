@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话更新记录</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      background: #f5f7fa;
+      color: #263238;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 880px; margin: 0 auto; }
+    header {
+      padding: 28px 32px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #0067c0, #004e92);
+      color: white;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    section {
+      padding: 26px 32px;
+      background: white;
+      border: 1px solid #e3e8ef;
+      border-top: 0;
+    }
+    section:last-child { border-radius: 0 0 14px 14px; }
+    .meta { opacity: .86; font-size: 14px; }
+    .summary { margin: 0; }
+    .change {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border: 1px solid #e3e8ef;
+      border-radius: 9px;
+      background: #fbfcfe;
+    }
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #eef2f6;
+      font-family: Consolas, "SFMono-Regular", monospace;
+    }
+    footer { margin-top: 20px; text-align: center; color: #7b8794; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>对话更新记录</h1>
+      <div class="meta">生成时间：2026-12-19 19:16:34 · 项目路径：D:\programming\Open Source-programming\codex-or-claude-setup-scripts</div>
+    </header>
+    <section>
+      <h2>更新摘要</h2>
+      <p class="summary">新增蚂蚁集团「百灵 Ant Ling」平台（Claude 与 Codex 双端、Windows/Linux 全量脚本），并按 OpenRouter 公开模型列表刷新 OpenRouter 目录。</p>
+    </section>
+    <section>
+      <h2>变更详情</h2>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/claude/claude-antling-setup.ps1</code>、<code>Linux/claude/claude-antling-setup.sh</code><br>
+        使用官方 Anthropic 兼容端点 <code>https://api.ant-ling.com/anthropic</code>，密钥变量 <code>ANT_LING_API_KEY</code>；模型为 <code>Ling-3.2-flash</code>、<code>Ling-3.2-air</code>、<code>Ling-3.1-flash</code>、<code>Ling-3.0-tiny</code>、<code>AntAngelMed</code>；按官方要求同时写入 <code>ANTHROPIC_DEFAULT_OPUS/SONNET/HAIKU_MODEL</code> 档位映射。
+      </div>
+      <div class="change">
+        <strong>新增</strong> <code>Windows/codex/codex-antling-setup.ps1</code>、<code>Linux/codex/codex-antling-setup.sh</code><br>
+        使用官方 OpenAI 兼容端点 <code>https://api.ant-ling.com/v1/</code>，<code>wire_api = "chat"</code>；支持模型菜单、全部模型选项、自动发现与备份还原。
+      </div>
+      <div class="change">
+        <strong>修改</strong> Claude 共享引擎与 Codex OpenRouter 脚本<br>
+        按 OpenRouter 当前公开列表刷新模型目录（如 <code>claude-fable-5.2</code>、<code>gpt-6.3-astra</code>、<code>gemini-helium</code>、<code>deepseek-v4.1-flash-1214</code>、<code>kimi-k3.1-pro</code>、<code>glm-5.4</code>、<code>minimax-m4</code>、<code>nemotron-3.5-super-vl</code> 等）。
+      </div>
+      <div class="change">
+        <strong>修改</strong> <code>README.md</code><br>
+        平台表格、Claude / Codex 命令与环境变量表均加入 Ant Ling 百灵。
+      </div>
+      <div class="change">
+        <strong>验证</strong><br>
+        隔离环境实跑 Codex Ant Ling：<code>config.toml</code> 的 <code>model=Ling-3.2-flash</code>、<code>base_url=https://api.ant-ling.com/v1/</code>、<code>wire_api=chat</code>，<code>models.json</code> 含 5 个模型；隔离环境实跑 Claude Ant Ling：档位映射与 <code>modelPicker</code> 均正确。OpenRouter 隔离安装生成 13 个模型。全部脚本通过 PowerShell 解析与 <code>bash -n</code>。
+      </div>
+    </section>
+  </main>
+  <footer>由 Codex 根据本次对话生成</footer>
+</body>
+</html>

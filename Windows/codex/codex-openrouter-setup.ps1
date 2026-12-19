@@ -86,18 +86,19 @@ $CatalogValue = $ModelsPath -replace '\\', '/'
 # ---------------------------------------------------------------- model catalog
 
 $ModelCatalog = [ordered]@{
-    'anthropic/claude-sonnet-5.5' = @{ Display = 'anthropic/claude-sonnet-5.5'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'anthropic/claude-opus-5' = @{ Display = 'anthropic/claude-opus-5'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'openai/gpt-6.1-sol' = @{ Display = 'openai/gpt-6.1-sol'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'google/gemini-3.1-pro-preview' = @{ Display = 'google/gemini-3.1-pro-preview'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'x-ai/grok-4.7' = @{ Display = 'x-ai/grok-4.7'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'deepseek/deepseek-v4-pro' = @{ Display = 'deepseek/deepseek-v4-pro'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'qwen/qwen3.8-max-0902' = @{ Display = 'qwen/qwen3.8-max-0902'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'moonshotai/kimi-k3' = @{ Display = 'moonshotai/kimi-k3'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'minimax/minimax-m3' = @{ Display = 'minimax/minimax-m3'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'z-ai/glm-5.3' = @{ Display = 'z-ai/glm-5.3'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'nvidia/nemotron-3-super-120b-a12b' = @{ Display = 'nvidia/nemotron-3-super-120b-a12b'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
-    'meta/muse-spark-1.2' = @{ Display = 'meta/muse-spark-1.2'; Description = 'Curated from OpenCode/Hermes provider catalog'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'anthropic/claude-fable-5.2' = @{ Display = 'anthropic/claude-fable-5.2'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'openai/gpt-6.3-astra' = @{ Display = 'openai/gpt-6.3-astra'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'google/gemini-helium' = @{ Display = 'google/gemini-helium'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'x-ai/grok-4.7' = @{ Display = 'x-ai/grok-4.7'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'deepseek/deepseek-v4.1-flash-1214' = @{ Display = 'deepseek/deepseek-v4.1-flash-1214'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'qwen/qwen4-35b-a3b' = @{ Display = 'qwen/qwen4-35b-a3b'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'moonshotai/kimi-k3.1-pro' = @{ Display = 'moonshotai/kimi-k3.1-pro'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'z-ai/glm-5.4' = @{ Display = 'z-ai/glm-5.4'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'z-ai/glm-5.3-flashx-legal' = @{ Display = 'z-ai/glm-5.3-flashx-legal'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'minimax/minimax-m4' = @{ Display = 'minimax/minimax-m4'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'minimax/minimax-m3.1-flash' = @{ Display = 'minimax/minimax-m3.1-flash'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'nvidia/nemotron-3.5-super-vl' = @{ Display = 'nvidia/nemotron-3.5-super-vl'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
+    'meta/muse-glimmer-1.5' = @{ Display = 'meta/muse-glimmer-1.5'; Description = 'Curated from OpenRouter'; SupportsSearch = $false; SupportsImage = $false; ContextWindow = 131072 }
 }
 
 # ---------------------------------------------------------------- shared instructions template

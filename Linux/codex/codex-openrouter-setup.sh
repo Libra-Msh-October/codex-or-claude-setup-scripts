@@ -22,36 +22,38 @@ PROVIDER_KEY_URL="https://openrouter.ai/settings/keys"
 PROVIDER_KEY_PREFIX=""
 BACKUP_DIRNAME="backup-openrouter"
 
-MODELS_LIST="anthropic/claude-sonnet-5.5 anthropic/claude-opus-5 openai/gpt-6.1-sol google/gemini-3.1-pro-preview x-ai/grok-4.7 deepseek/deepseek-v4-pro qwen/qwen3.8-max-0902 moonshotai/kimi-k3 minimax/minimax-m3 z-ai/glm-5.3 nvidia/nemotron-3-super-120b-a12b meta/muse-spark-1.2"
+MODELS_LIST="anthropic/claude-fable-5.2 openai/gpt-6.3-astra google/gemini-helium x-ai/grok-4.7 deepseek/deepseek-v4.1-flash-1214 qwen/qwen4-35b-a3b moonshotai/kimi-k3.1-pro z-ai/glm-5.4 z-ai/glm-5.3-flashx-legal minimax/minimax-m4 minimax/minimax-m3.1-flash nvidia/nemotron-3.5-super-vl meta/muse-glimmer-1.5"
 
 declare -A MODEL_DISPLAY=(
-    [anthropic/claude-sonnet-5.5]='anthropic/claude-sonnet-5.5'
-    [anthropic/claude-opus-5]='anthropic/claude-opus-5'
-    [openai/gpt-6.1-sol]='openai/gpt-6.1-sol'
-    [google/gemini-3.1-pro-preview]='google/gemini-3.1-pro-preview'
+    [anthropic/claude-fable-5.2]='anthropic/claude-fable-5.2'
+    [openai/gpt-6.3-astra]='openai/gpt-6.3-astra'
+    [google/gemini-helium]='google/gemini-helium'
     [x-ai/grok-4.7]='x-ai/grok-4.7'
-    [deepseek/deepseek-v4-pro]='deepseek/deepseek-v4-pro'
-    [qwen/qwen3.8-max-0902]='qwen/qwen3.8-max-0902'
-    [moonshotai/kimi-k3]='moonshotai/kimi-k3'
-    [minimax/minimax-m3]='minimax/minimax-m3'
-    [z-ai/glm-5.3]='z-ai/glm-5.3'
-    [nvidia/nemotron-3-super-120b-a12b]='nvidia/nemotron-3-super-120b-a12b'
-    [meta/muse-spark-1.2]='meta/muse-spark-1.2'
+    [deepseek/deepseek-v4.1-flash-1214]='deepseek/deepseek-v4.1-flash-1214'
+    [qwen/qwen4-35b-a3b]='qwen/qwen4-35b-a3b'
+    [moonshotai/kimi-k3.1-pro]='moonshotai/kimi-k3.1-pro'
+    [z-ai/glm-5.4]='z-ai/glm-5.4'
+    [z-ai/glm-5.3-flashx-legal]='z-ai/glm-5.3-flashx-legal'
+    [minimax/minimax-m4]='minimax/minimax-m4'
+    [minimax/minimax-m3.1-flash]='minimax/minimax-m3.1-flash'
+    [nvidia/nemotron-3.5-super-vl]='nvidia/nemotron-3.5-super-vl'
+    [meta/muse-glimmer-1.5]='meta/muse-glimmer-1.5'
 )
 
 declare -A MODEL_DESCRIPTION=(
-    [anthropic/claude-sonnet-5.5]='Curated from OpenCode/Hermes provider catalog'
-    [anthropic/claude-opus-5]='Curated from OpenCode/Hermes provider catalog'
-    [openai/gpt-6.1-sol]='Curated from OpenCode/Hermes provider catalog'
-    [google/gemini-3.1-pro-preview]='Curated from OpenCode/Hermes provider catalog'
-    [x-ai/grok-4.7]='Curated from OpenCode/Hermes provider catalog'
-    [deepseek/deepseek-v4-pro]='Curated from OpenCode/Hermes provider catalog'
-    [qwen/qwen3.8-max-0902]='Curated from OpenCode/Hermes provider catalog'
-    [moonshotai/kimi-k3]='Curated from OpenCode/Hermes provider catalog'
-    [minimax/minimax-m3]='Curated from OpenCode/Hermes provider catalog'
-    [z-ai/glm-5.3]='Curated from OpenCode/Hermes provider catalog'
-    [nvidia/nemotron-3-super-120b-a12b]='Curated from OpenCode/Hermes provider catalog'
-    [meta/muse-spark-1.2]='Curated from OpenCode/Hermes provider catalog'
+    [anthropic/claude-fable-5.2]='Curated from OpenRouter'
+    [openai/gpt-6.3-astra]='Curated from OpenRouter'
+    [google/gemini-helium]='Curated from OpenRouter'
+    [x-ai/grok-4.7]='Curated from OpenRouter'
+    [deepseek/deepseek-v4.1-flash-1214]='Curated from OpenRouter'
+    [qwen/qwen4-35b-a3b]='Curated from OpenRouter'
+    [moonshotai/kimi-k3.1-pro]='Curated from OpenRouter'
+    [z-ai/glm-5.4]='Curated from OpenRouter'
+    [z-ai/glm-5.3-flashx-legal]='Curated from OpenRouter'
+    [minimax/minimax-m4]='Curated from OpenRouter'
+    [minimax/minimax-m3.1-flash]='Curated from OpenRouter'
+    [nvidia/nemotron-3.5-super-vl]='Curated from OpenRouter'
+    [meta/muse-glimmer-1.5]='Curated from OpenRouter'
 )
 
 MODEL_SUPPORTS_IMAGE=""

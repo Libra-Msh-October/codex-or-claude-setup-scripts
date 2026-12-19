@@ -58,7 +58,7 @@ require_json_tool() {
 
 # ---------------------------------------------------------------- provider catalog
 
-PROVIDER_ORDER=(deepseek longcat glm kimi minimax qwen openrouter fireworks novita huggingface stepfun xiaomi custom)
+PROVIDER_ORDER=(deepseek longcat glm kimi minimax qwen openrouter fireworks novita huggingface stepfun xiaomi antling custom)
 
 provider_display() {
     case "$1" in
@@ -74,6 +74,7 @@ provider_display() {
         huggingface) echo 'Hugging Face' ;;
         stepfun) echo 'StepFun' ;;
         xiaomi) echo 'Xiaomi MiMo' ;;
+        antling) echo 'Ant Ling 百灵' ;;
         custom) echo '自定义' ;;
         *) echo "$1" ;;
     esac
@@ -93,6 +94,7 @@ provider_base_url() {
         huggingface) echo 'https://router.huggingface.co' ;;
         stepfun) echo 'https://api.stepfun.com/step_plan' ;;
         xiaomi) echo 'https://api.xiaomimimo.com/anthropic' ;;
+        antling) echo 'https://api.ant-ling.com/anthropic' ;;
         custom) echo '' ;;
         *) echo '' ;;
     esac
@@ -112,6 +114,7 @@ provider_openai_url() {
         huggingface) echo 'https://router.huggingface.co/v1' ;;
         stepfun) echo 'https://api.stepfun.com/v1' ;;
         xiaomi) echo 'https://api.xiaomimimo.com/v1' ;;
+        antling) echo 'https://api.ant-ling.com/v1' ;;
         *) echo '' ;;
     esac
 }
@@ -130,6 +133,7 @@ provider_key_env() {
         huggingface) echo 'HF_TOKEN' ;;
         stepfun) echo 'STEPFUN_API_KEY' ;;
         xiaomi) echo 'XIAOMI_API_KEY' ;;
+        antling) echo 'ANT_LING_API_KEY' ;;
         *) echo '' ;;
     esac
 }
@@ -146,12 +150,13 @@ provider_models() {
         kimi) echo 'kimi-k3.1-pro kimi-k3.1-pro-highspeed kimi-k2.7-code kimi-k2.7-code-highspeed kimi-k2.6 kimi-k3' ;;
         minimax) echo 'MiniMax-M3.1-Flash MiniMax-M3 MiniMax-M2.7' ;;
         qwen) echo 'qwen3.8-max qwen3.7-plus qwen3.8-flash qwen3.8-omni-flash' ;;
-        openrouter) echo 'anthropic/claude-sonnet-5.5 anthropic/claude-opus-5 openai/gpt-6.1-sol google/gemini-3.1-pro-preview x-ai/grok-4.7 deepseek/deepseek-v4-pro qwen/qwen3.8-max-0902 moonshotai/kimi-k3 minimax/minimax-m3 z-ai/glm-5.3 nvidia/nemotron-3-super-120b-a12b meta/muse-spark-1.2' ;;
+        openrouter) echo 'anthropic/claude-fable-5.2 openai/gpt-6.3-astra google/gemini-helium x-ai/grok-4.7 deepseek/deepseek-v4.1-flash-1214 qwen/qwen4-35b-a3b moonshotai/kimi-k3.1-pro z-ai/glm-5.4 z-ai/glm-5.3-flashx-legal minimax/minimax-m4 minimax/minimax-m3.1-flash nvidia/nemotron-3.5-super-vl meta/muse-glimmer-1.5' ;;
         fireworks) echo 'accounts/fireworks/routers/glm-5p3-spot accounts/fireworks/routers/kimi-latest accounts/fireworks/routers/glm-fast-latest accounts/fireworks/routers/glm-latest accounts/fireworks/routers/kimi-fast-latest accounts/fireworks/routers/minimax-latest accounts/fireworks/routers/deepseek-flash-latest accounts/fireworks/routers/deepseek-v4p1-flash-spot' ;;
         novita) echo 'qwen/qwen3.8-max qwen/qwen3.8-27b qwen/qwen3.8-flash qwen/qwen3.8-2.4t-a95b tencent/hy4-preview zai-org/glm-5.3 zai-org/glm-5.3-flash apodex/apodex-1.1-mini' ;;
         huggingface) echo 'openai/gpt-oss-20b openai/gpt-oss-120b tencent/Hy4-preview tencent/Hy3 meta-llama/Llama-3.3-70B-Instruct meta-llama/Llama-3.1-8B-Instruct google/gemma-3-27b-it' ;;
         stepfun) echo 'step-3.7-flash step-5-preview' ;;
         xiaomi) echo 'mimo-v2.6-flash mimo-v2.6-pro mimo-v2.6-pro-ultraspeed' ;;
+        antling) echo 'Ling-3.2-flash Ling-3.2-air Ling-3.1-flash Ling-3.0-tiny AntAngelMed' ;;
         *) echo '' ;;
     esac
 }
@@ -159,6 +164,7 @@ provider_models() {
 provider_has_flag() {
     case "$1:$2" in
         huggingface:dual-key|openrouter:clear-api-key|fireworks:tool-search) return 0 ;;
+        antling:default-models) return 0 ;;
         *) return 1 ;;
     esac
 }
@@ -331,21 +337,23 @@ merge_settings() {
         cp -f "$SETTINGS_PATH" "$tmp"
     fi
 
-    local dual=false clear=false tool=false
+    local dual=false clear=false tool=false defmodels=false
     provider_has_flag "$PROVIDER" dual-key && dual=true
     provider_has_flag "$PROVIDER" clear-api-key && clear=true
     provider_has_flag "$PROVIDER" tool-search && tool=true
+    provider_has_flag "$PROVIDER" default-models && defmodels=true
 
     if [[ $HAS_JQ -eq 1 ]]; then
         jq --arg b "$BASE_URL" --arg t "$API_KEY" --arg m "$MODEL_SLUG" \
-           --argjson dual "$dual" --argjson clear "$clear" --argjson tool "$tool" \
+           --argjson dual "$dual" --argjson clear "$clear" --argjson tool "$tool" --argjson defmodels "$defmodels" \
            --argjson names "$NAMES_JSON" --argjson options "$OPTIONS_JSON" '
             (.env // {}) as $e
             | . + {
                 env: ($e + {ANTHROPIC_BASE_URL:$b, ANTHROPIC_AUTH_TOKEN:$t, ANTHROPIC_MODEL:$m}
                      + (if $dual then {ANTHROPIC_API_KEY:$t} else {} end)
                      + (if $clear then {ANTHROPIC_API_KEY:""} else {} end)
-                     + (if $tool then {ENABLE_TOOL_SEARCH:"true"} else {} end)),
+                     + (if $tool then {ENABLE_TOOL_SEARCH:"true"} else {} end)
+                     + (if $defmodels then {ANTHROPIC_DEFAULT_OPUS_MODEL:$m, ANTHROPIC_DEFAULT_SONNET_MODEL:$m, ANTHROPIC_DEFAULT_HAIKU_MODEL:$m} else {} end)),
                 model: $m,
                 availableModels: $names,
                 modelPicker: {options: $options, replaceBuiltInOptions: true}
@@ -353,9 +361,9 @@ merge_settings() {
         mv -f "${tmp}.out" "$tmp"
         jq empty "$tmp" || { rm -f "$tmp"; die '生成的 settings.json 未通过校验，已中止（原文件未被修改）。'; }
     else
-        "$PYTHON_BIN" - "$tmp" "$BASE_URL" "$API_KEY" "$MODEL_SLUG" "$dual" "$clear" "$tool" "$NAMES_JSON" "$OPTIONS_JSON" <<'PY' || { rm -f "$tmp"; die '合并 settings.json 失败。'; }
+        "$PYTHON_BIN" - "$tmp" "$BASE_URL" "$API_KEY" "$MODEL_SLUG" "$dual" "$clear" "$tool" "$defmodels" "$NAMES_JSON" "$OPTIONS_JSON" <<'PY' || { rm -f "$tmp"; die '合并 settings.json 失败。'; }
 import json, os, sys
-path, base, token, model, dual, clear, tool, names_json, options_json = sys.argv[1:10]
+path, base, token, model, dual, clear, tool, defmodels, names_json, options_json = sys.argv[1:11]
 try:
     with open(path, encoding='utf-8') as f:
         data = json.load(f)
@@ -375,6 +383,10 @@ if clear == 'true':
     env['ANTHROPIC_API_KEY'] = ''
 if tool == 'true':
     env['ENABLE_TOOL_SEARCH'] = 'true'
+if defmodels == 'true':
+    env['ANTHROPIC_DEFAULT_OPUS_MODEL'] = model
+    env['ANTHROPIC_DEFAULT_SONNET_MODEL'] = model
+    env['ANTHROPIC_DEFAULT_HAIKU_MODEL'] = model
 data['env'] = env
 data['model'] = model
 data['availableModels'] = json.loads(names_json)
